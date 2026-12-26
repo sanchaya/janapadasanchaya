@@ -48,7 +48,6 @@ browser ── nginx ── Node.js (Fastify) ── SQLite file, or MySQL / Mar
 - Everything written into a page is escaped by the `html` helper. There is no way around it except `raw`, which only ever receives the app's own markup.
 - Sign-in, sign-up, password links, reports, exports and donations have limits.
 - A donation is complete only when Razorpay's signed message arrives. The browser cannot claim it.
-- Keys that visitors enter for AI research are sent on once and never stored or logged.
 
 ## Tests
 

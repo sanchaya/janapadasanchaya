@@ -743,7 +743,7 @@ document.addEventListener('click', async (e) => {
   }
 });
 function copyButtons(root = document) {
-  for (const b of $$('[data-copy]', root)) { b.hidden = false; b.addEventListener('click', () => copy(b.parentElement.querySelector('pre, .answer').textContent.trim())); }
+  for (const b of $$('[data-copy]', root)) { b.hidden = false; b.addEventListener('click', () => copy(b.parentElement.querySelector('pre').textContent.trim())); }
 }
 copyButtons();
 for (const b of $$('[data-print]')) { b.hidden = false; b.addEventListener('click', () => print()); }

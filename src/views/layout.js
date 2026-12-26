@@ -38,7 +38,7 @@ export function layout(c, { title, description, tab, active = tab && '/research'
     literature.bookSearch && ['/books', 'ಪುಸ್ತಕಗಳು', 'Books', true],
     literature.theses && ['/theses', 'ಸಂಶೋಧನ ಪ್ರಬಂಧಗಳು', 'Theses'],
     site.config.feedbackFile && ['/feedback', 'ಅಭಿಪ್ರಾಯ ತಿಳಿಸಿ', 'Give feedback', true],
-    ['/ngram', 'ಪದ ಬಳಕೆ (N-gram)', 'Word usage (N-gram)'], ['/vachanas/ai_search', 'ಎಐ ಸಂಶೋಧನೆ', 'AI research'],
+    ['/ngram', 'ಪದ ಬಳಕೆ (N-gram)', 'Word usage (N-gram)'],
     ['/reference_books', 'ಆಧಾರ ಗ್ರಂಥಗಳು', 'Sources'], ['/word_lists', 'ಹುಡುಕಿದ ಪದಗಳು', 'Searched words'],
     literature.weeklyWords && ['/word-of-the-week', 'ವಾರದ ಪದ', 'Word of the week'], ['/take-part', 'ಭಾಗವಹಿಸಿ', 'Take part'],
     ['/help', 'ಸಹಾಯ', 'Help'], ['/about_us', 'ನಮ್ಮ ಬಗ್ಗೆ', 'About'],

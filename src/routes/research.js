@@ -5,7 +5,6 @@ import { MEANINGS_AN_HOUR, crawlLimit } from '../security.js';
 import { READER } from '../engage.js';
 import { layout } from '../views/layout.js';
 import { askMeaning, bars, empty, letters, pageNumber, pager, poetOptions, roman, searchField, segmented, select, shareButton, shareRows, shareUses, shorten, hiddenLabel, sourceLine, termText, verse, vachanaPath, wordPath, VACHANAS } from '../views/ui.js';
-import { ask, PROVIDERS } from '../ai.js';
 
 /** One line of the concordance. */
 export function lineRow(c, v, { index, length, poet }, query) {
@@ -255,36 +254,5 @@ export default async function researchRoutes(app, site) {
     const rows = all.slice((page - 1) * 100, page * 100);
     return reply.page(layout(c, { title: c.t('ಹುಡುಕಿದ ಪದಗಳು', 'Searched words'), body: html`<h1>${c.t('ಹುಡುಕಿದ ಪದಗಳು', 'Searched words')}</h1><p class="lead">${c.t('ಈ ತಾಣದಲ್ಲಿ ಜನರು ಹೆಚ್ಚು ಹುಡುಕಿರುವ ಪದಗಳು.', 'What people search for most on this site.')}</p>
       <div class="pane"><div class="scroll"><table class="data"><thead><tr><th scope="col">${c.t('ಪದ', 'Word')}</th><th scope="col">${c.t('ಹುಡುಕಾಟಗಳು', 'Searches')}</th></tr></thead><tbody>${rows.map((r) => html`<tr><th scope="row" lang="kn"><a href="${c.href(`/vachanas?vachana=${encodeURIComponent(r.name)}`)}" rel="nofollow">${r.name}</a></th><td class="num">${c.n(r.n)}</td></tr>`)}</tbody></table></div>${pager(c, page, total, 100)}</div>` }));
-  });
-
-  // ---- AI research, with the visitor's own key
-
-  const aiPage = async (req, reply, result = {}) => {
-    const { c } = req;
-    reply.private = true;
-    const { provider = 'anthropic', q = '', model } = { ...req.query, ...req.body };
-    const saved = c.cookies.ai && site.open(c.cookies.ai);
-    const now = PROVIDERS[provider] ? provider : 'anthropic';
-    return reply.page(layout(c, { title: c.t('ಎಐ ಸಂಶೋಧನೆ', 'AI research'), noindex: true, tab: '/vachanas/ai_search', body: html`<h1>${c.t('ಎಐ ಸಂಶೋಧನೆ', 'AI research')}</h1>
-      <p class="lead">${c.t('ಪ್ರಶ್ನೆ ಕೇಳಿ. ಅದಕ್ಕೆ ಹೊಂದುವ ೨೫ ವಚನಗಳನ್ನು ಆಧಾರವಾಗಿ ಕೊಟ್ಟು ನೀವು ಆರಿಸಿದ ಎಐ ಸೇವೆಯಿಂದ ಉತ್ತರ ಪಡೆಯಲಾಗುತ್ತದೆ. ಉತ್ತರದಲ್ಲಿ ತಪ್ಪುಗಳಿರಬಹುದು, ಕೆಳಗಿನ ವಚನಗಳೊಂದಿಗೆ ಹೋಲಿಸಿ ನೋಡಿ.', 'Ask a question. Up to 25 matching vachanas are sent with it to the AI service you choose. Answers can be wrong, so check them against the vachanas listed below.')}</p>
-      <form method="post" action="${c.href('/vachanas/ai_search')}" class="stack" data-busy="${c.t('ಉತ್ತರ ಸಿದ್ಧವಾಗುತ್ತಿದೆ…', 'Preparing an answer…')}"><label class="field"><span>${c.t('ಪ್ರಶ್ನೆ', 'Question')}</span><textarea name="q" rows="3" required maxlength="1000" data-ime>${q}</textarea></label>
-      <div class="filters"><label class="field"><span>${c.t('ಸೇವೆ ಮತ್ತು ಮಾದರಿ', 'Service and model')}</span><select name="model">${Object.entries(PROVIDERS).map(([id, p]) => html`<optgroup label="${p.name}">${p.models.map(([m, label]) => html`<option value="${id}|${m}"${`${id}|${m}` === (model ?? saved?.model ?? `${now}|${PROVIDERS[now].models[0][0]}`) ? html` selected` : ''}>${label}</option>`)}</optgroup>`)}</select></label>
-      <label class="field"><span>${c.t('ನಿಮ್ಮ ಎಪಿಐ ಕೀ', 'Your API key')}</span><input type="password" name="key" autocomplete="off" maxlength="300"${saved?.key ? html` placeholder="${c.t('ಉಳಿಸಿದ ಕೀ ಬಳಸಲಾಗುತ್ತದೆ', 'Using the remembered key')}"` : html` required`}></label></div>
-      <label class="check"><input type="checkbox" name="remember" value="1"${saved ? html` checked` : ''}> ${c.t('ಈ ಸಾಧನದಲ್ಲಿ ೩೦ ದಿನ ನೆನಪಿಡು (ಗೂಢಲಿಪಿಯಲ್ಲಿ)', 'Remember on this device for 30 days (encrypted)')}</label>
-      <button class="button">${c.t('ಉತ್ತರ ಪಡೆಯಿರಿ', 'Get an answer')}</button></form>
-      ${result.error ? html`<p class="notice notice-bad" role="alert">${result.error}</p>` : ''}
-      ${result.answer ? html`<section><h2>${c.t('ಉತ್ತರ', 'Answer')}</h2><div class="prose answer">${result.answer.split(/\n{2,}/).map((p) => html`<p>${p.replace(/^#+\s*/gm, '').replaceAll('**', '')}</p>`)}</div></section>` : ''}
-      ${result.sources?.length ? html`<section><h2>${c.t('ಆಧಾರ ವಚನಗಳು', 'Vachanas used')}</h2><ol class="verses">${result.sources.map((v) => html`<li class="verse-item"><a class="verse-link" href="${c.href(vachanaPath(v))}"><p class="verse-text" lang="kn">${verse(v.vachana)}</p></a><div class="verse-foot">${v.poet}</div></li>`)}</ol></section>` : ''}` }));
-  };
-  app.get('/vachanas/ai_search', aiPage);
-  app.post('/vachanas/ai_search', { preHandler: app.limit('ai', 10, 60) }, async (req, reply) => {
-    const { c, body } = req;
-    const [provider, model] = String(body.model ?? '').split('|');
-    const saved = c.cookies.ai && site.open(c.cookies.ai);
-    const key = String(body.key ?? '').trim().slice(0, 300) || (saved?.model?.split('|')[0] === provider ? saved.key : '');
-    const q = squish(body.q).slice(0, 1000);
-    if (body.remember && key) reply.setCookie('ai', site.seal({ key, model: body.model }), 30 * 86400);
-    else if (saved) reply.setCookie('ai', '');
-    return aiPage(req, reply, await ask(site, { q, provider, model, key, t: c.t }));
   });
 }

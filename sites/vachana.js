@@ -50,7 +50,6 @@ const FEATURES = [
     ['/vachanas?view=near&vachana=ಲಿಂಗ', 'ಜೊತೆಯ ಪದಗಳು', 'Nearby words', 'ಒಂದು ಪದದ ಹತ್ತಿರ ಹೆಚ್ಚಾಗಿ ಬರುವ ಪದಗಳು', 'The company a word keeps'],
     ['/phrases', 'ಮರುಕಳಿಸುವ ಪದಗುಚ್ಛಗಳು', 'Repeated phrases', 'ಎರಡರಿಂದ ಐದು ಪದಗಳ ಗುಚ್ಛಗಳು', 'Runs of two to five words that recur'],
     ['/compare', 'ವಚನಕಾರರ ಹೋಲಿಕೆ', 'Vachanakaras compared', 'ಒಬ್ಬರು ಇನ್ನೊಬ್ಬರಿಗಿಂತ ಹೆಚ್ಚು ಬಳಸುವ ಪದಗಳು', 'The words that set two of them apart'],
-    ['/vachanas/ai_search', 'ಎಐ ಸಂಶೋಧನೆ', 'AI research', 'ವಚನಗಳನ್ನು ಆಧಾರವಾಗಿ ಕೊಡುವ ಉತ್ತರ, ನಿಮ್ಮದೇ ಎಪಿಐ ಕೀಯೊಂದಿಗೆ', 'Answers that show their vachanas, with your own API key'],
   ]],
   ['quote', 'ಉಲ್ಲೇಖಿಸಿ, ಹಂಚಿ', 'Cite and share', [
     ['/help', 'ಉಲ್ಲೇಖ', 'Citations', 'ಪ್ರತಿ ವಚನಕ್ಕೂ ಎಂಎಲ್‌ಎ, ಎಪಿಎ, ಚಿಕಾಗೊ ಮತ್ತು BibTeX', 'MLA, APA, Chicago and BibTeX for every vachana'],

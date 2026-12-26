@@ -16,7 +16,7 @@ const text = async (id) => (await db.get('SELECT * FROM vachanas WHERE id = ?', 
 const path = async (id) => vachanaPath(await text(id));
 
 test('reading pages answer in both languages', async () => {
-  for (const p of ['/', '/vachanas', '/vachanakaaras', '/research', '/ngram?words=ಕಾಯಕ,ಭಕ್ತಿ', '/phrases?n=2', '/compare?a=1&b=2', '/glossaries', '/reference_books', '/about_us', '/help', '/word_lists', '/support', '/vachanas/ai_search', '/vachanas/saved', await path(1), `${await path(1)}/cite`, vachanakaaraPath({ id: 1, name: 'ಬಸವಣ್ಣ' }), '/research/ಕಾಯಕ']) {
+  for (const p of ['/', '/vachanas', '/vachanakaaras', '/research', '/ngram?words=ಕಾಯಕ,ಭಕ್ತಿ', '/phrases?n=2', '/compare?a=1&b=2', '/glossaries', '/reference_books', '/about_us', '/help', '/word_lists', '/support', '/vachanas/saved', await path(1), `${await path(1)}/cite`, vachanakaaraPath({ id: 1, name: 'ಬಸವಣ್ಣ' }), '/research/ಕಾಯಕ']) {
     for (const lang of ['', '/en']) {
       const r = await ask(lang + (p === '/' && lang ? '' : p));
       assert.equal(r.statusCode, 200, lang + p);
@@ -63,7 +63,7 @@ test('a preview takes no accounts or messages, and keeps no donors', async () =>
     for (const [p, form] of Object.entries({
       '/user_feedbacks': { feedbackable_type: 'Vachana', feedbackable_id: 1, comment: 'x' }, '/donations/reminder': { name: 'x', email: 'x@example.org' },
       '/en/users/sign_up': { name: 'x', email: 'x@example.org', password: 'a good password' }, '/users/sign_in': { email: 'admin@example.org', password: 'a good password' },
-      '/donations': { amount: 1 }, '/donations/webhook': { a: 1 }, '/notes': { a: 1 }, '/vachanas/ai_search': { q: 'x' },
+      '/donations': { amount: 1 }, '/donations/webhook': { a: 1 }, '/notes': { a: 1 },
     })) assert.equal((await other.ask(p, { form })).statusCode, 403, p);
     for (const t of ['user_feedbacks', 'donation_reminders', 'donations']) assert.equal(await other.db.value(`SELECT COUNT(*) FROM ${t}`), 0, t);
     assert.equal(await other.db.value('SELECT COUNT(*) FROM users'), people);
