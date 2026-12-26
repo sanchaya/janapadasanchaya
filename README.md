@@ -14,7 +14,9 @@ npm start
 ```
 
 ## Deploy (Coolify or any Docker host)
-Build from the `Dockerfile`, port 3000, with `/app/data` on a persistent volume. Set `SITE_URL` to the public address and `SECRET_KEY` to at least 32 random characters (`openssl rand -hex 32`). `PREVIEW=1` turns off accounts for a public trial.
+Use `docker-compose.yaml` (in Coolify, build pack "Docker Compose"). Set `SECRET_KEY` to at least 32 random characters (`openssl rand -hex 32`). `PREVIEW=1` turns off accounts for a public trial.
+
+The site listens on `127.0.0.1:3200` of the server (`HOST_PORT` changes it); point the server's nginx there. The database is kept in the `data` volume.
 
 ## Songs and sources
 See [data-sources/README.md](data-sources/README.md). A GitHub Actions workflow searches for more each Monday.
