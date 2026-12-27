@@ -85,6 +85,7 @@ def songs(pages):
             text = MARK.sub('', VERSE_NO.sub(end, NUMBERING.sub('', text)))
             if GLOSS.search(text) or re.search(r'[೦-೯]{3}', text): continue  # a word list with meanings, an address or a year
             if re.search(r'ಡಾ\.|ಶ್ರೀಮತಿ|ಪ್ರೊ\.', text): continue  # names of the editors and the committee
+            if len(re.findall(r'[೦-೯]+', text)) > 2: continue  # an index of words or pages
             kept.append((i, text))
     return kept, seen
 
@@ -183,6 +184,7 @@ def check():
         <span class='ocr_line'><span class='ocrx_word' title='x_wconf 35'>ಿಮಿ</span></span></p></div>"""
     p = Hocr(); p.feed(page)
     assert songs(p.pages) == ([(0, 'ಸಣ್ಣಂಗಿ ಸರದಾರ\nಚಿನ್ನದಾ ಚೌಕ')], 2), songs(p.pages)
+    assert len(re.findall(r'[೦-೯]+', '೬೨ ಚೆಲುವೆಯು ೬೩, ಸಾಲ ೬೪, ಸೆರಗು')) > 2
     assert GLOSS.search('ಕೆಂದಾವು - ಕೆಂಪು ಬಣ್ಣದ ಹಸು') and not GLOSS.search('ಗಾಳಿ ನಾನಲ್ಲ ಪೀಡೇಯು ನಾನಲ್ಲ')
     assert VERSE_NO.sub(end, 'ಹೋಗಿರುವಾರ ೭೮') == 'ಹೋಗಿರುವಾರ'
     assert MARK.sub('', VERSE_NO.sub(end, 'ಮುಂದೆ ನಿಂತಿರಲು ನುಡಿಸಿದ | ೩॥\nಹೆಗ್ಗಿ* ಬೆಡ್ನಾರಾ*')) == 'ಮುಂದೆ ನಿಂತಿರಲು ನುಡಿಸಿದ ॥\nಹೆಗ್ಗಿ ಬೆಡ್ನಾರಾ'
