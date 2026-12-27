@@ -1,0 +1,556 @@
+{
+ "books": [
+  {
+   "book_name": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "book_volume": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "author": "ಡಾ. ಕೆ. ಆರ್. ಸಂಧ್ಯಾ ರೆಡ್ಡಿ",
+   "publisher": "ಪ್ರಸಾರಾಂಗ, ಕನ್ನಡ ವಿಶ್ವವಿದ್ಯಾಲಯ, ಹಂಪಿ",
+   "published_year": "1994"
+  }
+ ],
+ "people": [
+  {
+   "name": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "information": "ಯಾವ ಬಗೆಯ ಹಾಡು ಎಂದು ಇನ್ನೂ ಗುರುತಿಸಿಲ್ಲ."
+  }
+ ],
+ "vachanas": [
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 1,
+   "page": "n3",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n3",
+   "text": "ಲೋಕಶಿಕ್ಷಣ ನಿರ್ದೇಶನಾಲಯ\nನವಸಾಕ್ಷರ ಪುಸ್ತಕ ಮಾಲೆ -"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 2,
+   "page": "n4",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n4",
+   "text": "ಪ್ರಕಾಶಕರು ಮಿಗ\nನಿರ್ದೇಶಕರು\nಪ್ರಸಾರಾಂಗ\nಕನ್ನಡ ವಿಶ್ವವಿದ್ಯಾಲಯ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 3,
+   "page": "n4",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n4",
+   "text": "ಮುಖಪುಟ ವಿನ್ಯಾಸ\nಕೆ. ಮಕಾಳಿ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 4,
+   "page": "n6",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n6",
+   "text": "ಹಳ್ಳಿಯ ಹಾಡುಗಳಲ್ಲಿ ಇಡೀ ರಾತ್ರಿ ಹೇಳಬಹುದಾದಷ್ಟು ದೀರ್ಫ್ಥವಾದ\nಹಾಡುಗಳು, ಹಲವಾರು ರಾತ್ರಿ ಹೇಳಿದರೂ ಮುಗಿಯದಷ್ಟು ದೀರ್ಫುವಾದ\nಹಾಡುಗಳೂ ಇವೆ."
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 5,
+   "page": "n6",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n6",
+   "text": "ಹಾಡು ಹೇಳುವವರು ಮೊದಲು ದೇವಿ ಸರಸ್ವತಿಯನ್ನು\nಗಣನಾಯಕನನ್ನೂ ಸ್ತುತಿ ಮಾಡುತ್ತಾರೆ. ನಮಗೆ ಪದಗಳನ್ನು ಕಲಿಸುವ\nದೇವತೆಗಳು ಇವರು ಎಂಬುದು ಜನರ ನಂಬಿಕೆ."
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 6,
+   "page": "n6",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n6",
+   "text": "ನುಗ್ಗಾಲ ಮರದಡಿ ನಿದ್ರೆ ಮಾಡೊದ ಬಿಟ್ಟು\nಎಗ್ಗಿಲ್ಲೆ ಬಂದೆ ಸರಸತಿಯೆ ನಿನ ಬಳಿಗೆ\nಚೆಂದುಳ್ಳಿ ಹಾಡ ಕಲಿಸಮ್ಮ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 7,
+   "page": "n6",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n6",
+   "text": "ಬಾಣಾವರದ ಬಾಗಿಲಲ್ಲಿರುವೋನೆ\nಬಾಲೆಯ ಮಗನೆ ಬೆನವಣ್ಣ, ಬೆಳ್ಳಿದೇವ\nಮೇಲಾದ ಪದಗಳ ಬರಕೊಡೋ."
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 8,
+   "page": "೪",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n7",
+   "text": "ತಾಯಿ ಮಕ್ಕಳ ದನಿಯು ತಾಳ ಬಾರಿಸಿದಾಂಗ\nಜೋಡಿ ಕಿನ್ನೂರಿ ನುಡಿಸಿದಾಂಗ, ಹಲಸಂಗಿ\nಹೊತ್ತೆರಿ ತಾಸೆ ಬಡಿದಾಂಗ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 9,
+   "page": "5",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n8",
+   "text": "ಸುಮ್ಮನೆ ಬೀಸಿದರೆ ಬೀಳದು ಈ ಕಲ್ಲು\nನಾಗ ಸರದಂತೆ ದನಿ ಎತ್ತಿ ಹಾಡಿದರೆ\nಗಮ್ಮನೆ ಬೀಳುವುದು ಈ ಕಲ್ಲು"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 10,
+   "page": "7",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n10",
+   "text": "ಹಚ್ಚೆ ಹೂದೇನು ಬಾರೆ ಬಿತ್ತರಿ ತೋಳಿನ ಮ್ಯಾಲೆ\nನಿನ್ನ ಹಚ್ಚೆಯ ಮೇಲೆ ಗಿಣಿರಾಮಾ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 11,
+   "page": "7",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n10",
+   "text": "ಏರಿ ಮ್ಯಾಲ್‌ ಬರುವ ದೊರೆ ಚೆಂದ ನಂಜುಂಡ\nತೋಳುನ ಮ್ಕಾಲಾಡೊ ಮಗಚೆಂದ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 12,
+   "page": "೮",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n11",
+   "text": "ಕೋಲು ಮಲ್ಲಿಗೆ ಕೋಲೇ | ನಾಗ ಸಂಪಿಗೆ ಕೋಲೆ\nತಿಂಗಳು ತಿಂಗಳಿಗೂ ತಿಂಗಳ ಮಾವನ ಪೂಜೆ\nಗರುಡನ ಪೂಜೆ ಗನಪೂಜೆ ಹಾಗಲವಾಡಿ\nಹನುಮನ ಪೂಜೆ ಶನಿವಾರ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 13,
+   "page": "೮",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n11",
+   "text": "ಬಾಳೆಯ ಮರದಡಿ ಬಾಲೆ ಮೈ ನೆರೆದಾಳೆ\nಅವರಪ್ಪಾಜಿ ಜೋಯಿಸರ ಕರೆಸಿಕೋಳ್ಕಾನೆ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 14,
+   "page": "೮",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n11",
+   "text": "ಹರಗಿದ ಹೊಲದಲ್ಲಿ ಮರುಗವ ಕುಯ್ಕೋನೆ\nರಾಯ ನಿನ ತಂಗಿ ಮೈ ನೆರೆದ ಏಿಸಿಗ್ಗೆ\nಹೋಳಡಿಕೆ ತಿದ್ದೊ ಸಭಿಗೆಲ್ಲ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 15,
+   "page": "9",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n12",
+   "text": "ಗಂಗಮ್ಮ ಹಡೆದ ಮಗಳೀಗೆ - ಕಂದಮ್ಮನಿಗೆ\nಗಂಧವನಿಕ್ಕಿ ಸುಭವೆನ್ನಿ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 16,
+   "page": "9",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n12",
+   "text": "ಚಂದ ಬೆಳ್ಳಿ ಕಡಗ ನಿಮ ಕೈಲಿ - ಹತ್ತು ಬೆಳ್ಳು\nಚಂದಾಗಿ ಬರಲಿ ಮುಡಿಮ್ಮೂಲೆ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 17,
+   "page": "9",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n12",
+   "text": "ಆನೆ ಬರುತಾವೆಂದು ಅರಮನೆ ಸಾರಿಸಿದೆವು\nಆನೆಲ್ಲಿ ನಿಮ್ಮ ದಳುವೆಲ್ಲಿ - ಬೀಗರಿರಾ\nಆರೇ ಮಂದ್ಕಾಗಿ ಬರಬವುದೆ."
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 18,
+   "page": "೧೦",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n13",
+   "text": "ಜಾಡಿ ಕೊಡುತಾರೆಂದು ಜಾಡಿಸಿ ನಾವು ಬಂದೇವು\nಜಾಡಿಲ್ಲ ಇವರಾ ಮನಿಯಾಗೆ ಲಟಾಪಿಟಿ\nಒಂದಡಕೆ ಒಡದು ಒಂಭತ್ತು ಲಗ್ಗಮಾಡಿ\nಇಂದಿನ ಖರ್ಚು ಬಲು ಖರ್ಚು ಎಂದ ಬೀಗ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 19,
+   "page": "11",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n14",
+   "text": "ಜೋ ಎಂದು ಕೂಗ್ಕಾರೆ ಗೋಪಿಕೃಷ್ಣನ ಜೋ ಜೋ\nದೇವಲೋಕದಿಂದ ದೇವಗನ್ನೆರು ಬಂದೂ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 20,
+   "page": "11",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n14",
+   "text": "ಜೋ ಅಂದರೆ ಕೃಷ್ಣಾನಾ ಜೋ ಅಂದರೆ ಬಾಲಾನ\nಜೋಗುಳವ ಪಾಡಿ ತೂಗಿದರು ಜೋ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 21,
+   "page": "೧೩",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n16",
+   "text": "ತಾನಾನಾ ತಾನಾನೊ ತಾನು ತಂದೇನಾನೊ\nಜೋಡಿ ಮಲ್ಲಿನೂವ ಜೋತಿ ಮಾಲೆ ಕಟ್ಟಿ\nಜೋಡಡ್ಡೆ ಮೇಲೆ ಬರುವೋಳ ತಾನಾನಾ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 22,
+   "page": "14",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n17",
+   "text": "ಎಂದು ಹೇಳಿ ದೀಪ ನೆಡುತ್ತಾರೆ. ಅಲ್ಲಿಂದ ಹೊರಡುವಾಗ,\nಹೋಗಿಬರೀವಿ ಹೊಸ್ಲಿಲೆ ಹೋಗಿ ಬರ್ತಿವಿ ಬಾಗೀಲೆ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 23,
+   "page": "೧೫",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n18",
+   "text": "ಮಹಾಪುರುಷರ, ಪುರಾಣ ವ್ಯಕ್ತಿಗಳ, ದೇವಾನು ದೇವತೆಗಳ ವಿಷಯದ ಬಗ್ಗೆ\nಕಥೆಯನ್ನು ಹಾಡುತ್ತಾರೆ. ಹಾಸ್ಕ ಮತ್ತು ಪ್ರಶ್ನೊತ್ತರ ರೂಪದ ಹಾಡೂಗಳೂ\nಇವೆ. |"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 24,
+   "page": "೧೫",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n18",
+   "text": "ಆಚಿ ಕಡೆಯಾನಾ ಸ್ವಯಂ ಜ್ಯೋತಿ ಕೇಳೋನಾ\nಬ್ರಹ್ಮವಿಷ್ಣು ತೆತ್ತಿಸಕೋಟಿ. ದೇವರ ಭಗವಾನಾ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 25,
+   "page": "೧೫",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n18",
+   "text": "ಆಲದ ಎಲಿಯೊನಾ ಅದರ ಮ್ಯಾಲ ಅಲ್ಲಮಪ್ರಭುವಾ\nಆಧಾರ ಅದಕ್ಕಿನಾ ನನ್ನಿಂದ ದೇವರ ಉತ್ಪನ್ನ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 26,
+   "page": "16",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n19",
+   "text": "ಭಾಳಾ ಬಂಟಸ್ತಾನ ಪದವಿ ಇತ್ತು ಅವನ ಹೊಟ್ಟೆಯೊಳಗ\nಸೃಷ್ಟಿಯಲ್ಲಿ ಹುಟ್ಟಿ ಬಂದ ಶೇ್ರಷ್ಠನಾಗಿ ಹೋಗಿದಾನ\nದುಷ್ಟ ರಾವಣಾಸುರನ ಲಂಕಾ ಸುಟ್ಟಂಗ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 27,
+   "page": "16",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n19",
+   "text": "ಮಾದೇಶ್ವರನ ಕಾವ್ಯ ಹಾಡುವವರು ಕಂಸಾಲೆ ಎಂಬ ಕಂಚಿನ\nವಾದ್ಯವನ್ನು ನುಡಿಸಿಕೊಂಡು ಹಾಡುತ್ತಾರೆ. |"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 28,
+   "page": "೧೭",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n20",
+   "text": "ಗಂಗೆ ಗೌರಿ ಜಗಳ, ಕೃಷ್ಣ ಕೊರವಂಜಿ, ಕಲಿಯುಗದ ಬಾಲೆ, ಅತ್ತೆಸೊಸೆ,\nಕೊಣವೇ ಗೌಡ, ಬಾಲ ನಾಗಮ್ಮ ಮುಂತಾದ ಕಥೆಗಳನ್ನು ಏಕತಾರಿ\nನುಡಿಸಿಕೊಂಡು ಹಾಡುತ್ತಾರೆ."
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 29,
+   "page": "೧೭",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n20",
+   "text": "ಎಲೆಯಾ' ಎಲೆಯಾ ಎಲೆಕೆಂಜಡೆಯಾ\nಎಲೆಬಳ್ಳಿ ಮೇಲೆ ನಾಗಸಂಪಗೆಯಾ\nನಾಗಸಂಪಗೆಯಾ ನಂದನ ಬನವೋ\nನಂದನ ಬನದೊಳಗೆ ನಿಂದಿರುವರ್ಕಾರೆ\nನಿಂದಿರುವರ್ಕಾರೆ. ತಂದೆ ಬಸವಯ್ಯ\nತಂದೆ ಬಸವಯ್ಯನ ಮಗನು ಕೆಂಪಯ್ಯ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 30,
+   "page": "೧೮",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n21",
+   "text": "ಇದನ್ನು ಒಬ್ಬ ಹುಡುಗನ ತಲೆಯ ಮೇಲೆ ಹೊರಿಸಿಕೊಂಡು ಹುಡುಗರು\nಗುಂಪುಗುಂಪಾಗಿ ಮನೆಮನೆಗೂ ಹೋಗುತ್ತಾರೆ. ಅಲ್ಲಿ ಗುರ್ಚಿಯ ಹಾಡನ್ನು\nಹಾಡುತ್ತಾರೆ."
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 31,
+   "page": "೧೮",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n21",
+   "text": "ಗುರ್ಜಿ ಗುರ್ಚಿ ಎಲ್ಲಾಡಿ ಬಂದೆ\nಹಳ್ಳ ಕೊಳ್ಳ ತಿರುಗಾಡಿ ಬಂದೆ\nಕಾರಮಳೆಯೇ ಕಪ್ಪತಮಳೆಯೇ\nಸುರಿಮಳೆಯೇ ಸುರಿಮಳೆಯೇ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 32,
+   "page": "೧೮",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n21",
+   "text": "ಅಶ್ವಯುಜ ಶುದ್ಧ ಮಾನವಮಿ ಬರಲೆಂದು\nಐಶ್ವರ್ಯ ಸಕಲ ಸಂಪದ ಹೆಚ್ಚಲೆಂದು\nಈಶ್ವರನ ಕೃಪೆ ನಿಮಗೆ ಸುಬವಾಗಲೆಂದು\nಶಾಶ್ವತದಿ ಹರಸಿದೆವು ಬಾಲಕರು ಬಂದು"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 33,
+   "page": "೧೯",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n22",
+   "text": "ಕೆಲವು ಹಳ್ಳಿ ಹಾಡುಗಳ ಸಂಗ್ರಹ\nಜಿಂಗಸರು ಹೇಳುವ ಬೀಸುವಕಲ್ಲಿನ ಪದಗಳು"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 34,
+   "page": "೧೯",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n22",
+   "text": "ಕುಟ್ಟು ಬೀಸುವ ಹಾಡು ಯಾವಾಕಿ ಕಲಿಸ್ಕಾಳ।\nಕೃಷ್ಣನ ತಂಗಿ ಸುಭದ್ರಿ! ಕಲಿಸ್ಕಾಳ |\nಕೃಷ್ಣನ ಮೂಲ ಪದಗೋಳ ||"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 35,
+   "page": "೧೯",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n22",
+   "text": "ಬೀಸುವ ಕಲ್ಲಿಗೆ ದೇಶವ ತಿರುಗ್ಯಾರೆ\nಸಕಲ ಸಂಪನರ ಮಗಳೀಗೆ! ನೀಲಮಗೆ!\nರಾಜ್ಯ ತಿರುಗ್ಯಾರೆ ಬಸವಯ್ಯ |"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 36,
+   "page": "೧೯",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n22",
+   "text": "ಅಕ್ಕಿ ಬೀಸುವ ಕಲ್ಲೆ ಸಕ್ಕರೆ ಒಡೆಗಲ್ಲೆ\nಶೆಟ್ಟಿ ತಮ್ಮಯ್ಯ ಅರಮನೆ! ರಾಗಿಕಲ್ಲೆ |\nಹಟ್ಟಿ ಬಾಗಿಲಿಗೆ ದನಿದೋರೆ॥|"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 37,
+   "page": "೧೯",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n22",
+   "text": "ಕಲ್ಲಮ್ಮ ಮಾತಾಯಿ ಮೆಲ್ಲಮ್ಮ ರಾಗೀಯ\nಜಲ್ಲಜಲ್ಲೂನೆ ಉದುರಮ್ಮ! ನಾ ನಿನಗೆ\nನೆಲ್ಲಕ್ಕಿ ಪಡಿಯ ನಡಸೇನು || |"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 38,
+   "page": "೧೯",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n22",
+   "text": "ಅಡಗೀಯ ಮನಿಯಾಗ ಮಡದೀಯ ಸುಳುವಿಲ್ಲ!\nಅಡಗಿ ಬಾಯೀಗಿ ರುಚಿಯಿಲ್ಲ! ಹಡೆದವ್ವ!\nಮಡದಿ ತವರೀಗಿ ಹೋಗ್ಮಾಳ!!"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 39,
+   "page": "೧೯",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n22",
+   "text": "ಹಚ್ಚಡದ ಪದರಾಗ ಅಚ್ಚ ಮಲ್ಲಿಗಿ ಹೂವ!\nಬಿಚ್ಚಿ ನನ ಮ್ಯಾಲ ಒಗೆವಂಧ। ರಾಯರನ।\nಬಿಟ್ಟ್ಯಾಂಗ ಬರಲೆ ಹಡೆದವ್ವ!"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 40,
+   "page": "20",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n23",
+   "text": "ಗಂಡಹೆಂಡಿರ ಜಗಳಾ ಗಂಧ ತೀಡೀಧಾಂಗ।\nನಿಂಗಕ ನೀರು ಎರೆದಾಂಗ! ಹಿರಿಹೊಳೆಯ।\nಗಂಗವ್ವ ಸಾಗಿ ಹರಿದಂಗ॥!"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 41,
+   "page": "20",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n23",
+   "text": "ಎಂದ ಬರತಿರಿ ನನ್ನ ಗಂಧದ ರತಿಗಾರ।\nರುಮ್ಮಾಲ ಎಲ್ಲ ಪರಿಮಳ! ನನ ನಲ್ಲ!\n- ಎಂದ ಬರತೀರಿ ನನಗ್ಮೊಳ॥!"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 42,
+   "page": "20",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n23",
+   "text": "ಬ್ಯಾಸತ್ತರ ಮಡದಿ ಮಲಗೆಂದಾ | ನನರಾಯಾ।\nತನನೋಡಿ ತವರ ಮರಿಯಂದಾ॥"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 43,
+   "page": "20",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n23",
+   "text": "ಒಸಗೆಯ ಹಾಡುಗಳು\nಕುಬಸಾ ಮಾಡೂ ಹಾಡು"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 44,
+   "page": "20",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n23",
+   "text": "ಒಂದಂಬು ತಿಂಗಳಿಗಿ ಒಂದೇನ.. ಬಯಸ್ಕಾಳ!\nಅಂಗೈಯಲುಪ್ಪಾ ಎಳೆಹುಣಸಿ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 45,
+   "page": "20",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n23",
+   "text": "ಎರಡಂಬು ತಿಂಗಳಿಗಿ ಎರಡೇನು ಬಯಸ್ಕಾಳ!।\nಎರಡೆಲಿಗೊಂಡ ಎಳಿಮಾವ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 46,
+   "page": "20",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n23",
+   "text": "ನಾಕಂಬು ತಿಂಗಳಿಗೆ ನಾಕೇನ ಬಯಸ್ಕಾಳ!\nಕಾಕೀಯ ಹಣ್ಣು ಕೈತುಂಬಾ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 47,
+   "page": "20",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n23",
+   "text": "ಐದಂಬು ತಿಂಗಳಿಗಿ ಐದೇನ ಬಯಸ್ಮಾಳ!\nಕೊಯ್ದ ಮಲ್ಲಿಗಿ ನನಿದಂಡಿ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 48,
+   "page": "೨೧",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n24",
+   "text": "ಆರೆಂಬು ತಿಂಗಳಿಗಿ ಆರೇನ ಬಯಸ್ಕಾಳ!\nಆರಾಕಿದ ಬಾನ ಕೆನಿ-ಮಸರ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 49,
+   "page": "೨೧",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n24",
+   "text": "ಏಳಂಬು ತಿಂಗಳಿಗಿ ಏಳೇನ ಬಯಸ್ಕಾಳ।\nಹೇಳಿ ಕಳುವ್ಕಾಳ ತವರಿಗಿ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 50,
+   "page": "೨೧",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n24",
+   "text": "ಎಂಟಂಬು ತಿಂಗಳಿಗಿ ಎಂಟೇನ ಬಯಸ್ಕಾಳ!।\nಕಂಟಲ್ಮಾಲಕ್ಕಿ ಕೊಡ ತುಪ್ಪ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 51,
+   "page": "೨೧",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n24",
+   "text": "ಒಂಬತ್ತು ತಿಂಗಳಿಗಿ ತುಂಬ್ಮಾವ ನವಮಾಸ।\nಸಂದು ಸಂದೆಲ್ಲ ಕಿರಿಬ್ಕಾನಿ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 52,
+   "page": "೨೧",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n24",
+   "text": "ವಾಳ್ಯವ್ಮಾಳ್ಕಕ್ಕೆ ಬ್ಯಾನಿ ತಾಳ ಬಾರಿಸಿದಂಗ!\nತಾಳಲಾರೆನೆ ನಿಲ್ಲಲಾರೆನವ್ವಾ! ತಾಯವ್ವನಿರಬೇಕು ಜನ್ಮಕ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 53,
+   "page": "೨೧",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n24",
+   "text": "ಹೊತ್ತು ಹೊತ್ತಿಲೆ ಬ್ಯಾನಿ ಕತ್ತಿಲೆ ಕಡ್ಡಂತೆ!\nಹೆತ್ತವ್ವನಿರಬೇಕ ಜನ್ಮಕ |"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 54,
+   "page": "೨೧",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n24",
+   "text": "ಹತ್ತಂಬು ತಿಂಗಳಿಗಿ ಹೆತ್ತಾಳ ಹಸಗೂಸ।\nಸುತ್ತೆಲ್ಲ ನೆರದಾರ ಸುಮಂಗಲೇರು"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 55,
+   "page": "24",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n27",
+   "text": "ಯಿಟ್ಟು ಮಾಡಿ ಸೊಫು ಮಾಡಿ\nಎಲೆ ನಾರಿ ಇಕ್ಕುದಲೆ ಎಲ್ಲಿಗ್ಲೋದೆ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 56,
+   "page": "24",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n27",
+   "text": "ಕೆಟ್ಟೆ ಕೆಟ್ಟೆ ಮರುಳ ಪುರುಷ\nಕೆರೆವೊಳಗೆ ಬಳ್ಳಿ ಸೊಫು ಕುಯ್ಯುತ್ತಿದ್ದೆ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 57,
+   "page": "೨೫",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n28",
+   "text": "ಅಡಿಕಿಲ್ಲ ಎಲಿಯಿಲ್ಲ\nಎಲೆ ನಾರಿ ಬಾಯೆಂಗೆ ಕೆಂಪುಗಾತೆ ?"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 58,
+   "page": "೨೫",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n28",
+   "text": "ಎಲೆ ನಾರಿ ಸೀರೆಂಗೆ ಸಗುಣಾತೆ ? .\nಕೆಟ್ಟೆ ಕೆಟ್ಟೆ ಮರುಳ ಪುರುಷ\nಬಣಜಿಗರ ಕರುವ ಮುದ್ದಾಡಿ ಬಂದೆ\nದುಡ್ಡಿಲ್ಲ ಕಾಸಿಲ್ಲ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 59,
+   "page": "೨೫",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n28",
+   "text": "ಕೆಟ್ಟೆ ಕೆಟ್ಟೆ ಎಲೆ ಪುರುಷ\nಊರೊಳಗೆ ಬಳಿಗಾರ ಬರುಬಾರುದೆ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 60,
+   "page": "n29",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n29",
+   "text": "ಅನ್ನ, ಸಾರು, ಹೋಳೊ, ಪಾಯ್ಸ, ತುಪ್ಪ ಎಲ್ಲಾ ಹಾಕಿ\nನಂಗೊಂತುತ್ತು, ನಿಂಗೊಂತುತ್ತು, ಅತ್ತೆಗೊಂದು ತುತ್ತು\nಅಮ್ಮಂಗೊಂತುತ್ತು ... ಕೊಟ್ಟು"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 61,
+   "page": "n29",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n29",
+   "text": "ಆನೆ ಬಂತೊಂದಾನೆ\nಯಾವೂರಾನೆ ?\nಸಿದ್ದಾಪುರದಾನೆ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 62,
+   "page": "n29",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n29",
+   "text": "ಅಲ್ಲಿ ನೋಡು ಇಲ್ಲಿ ನೋಡು\nಸಂಪಂಗಿ ಮರದಲಿ ಗುಂಪು ನೋಡು\nಯಾವ ಗುಂಪು ಕಾಗೆ ಗುಂಪು\nಯಾವ ಕಾಗೆ ಕಫು ಕಾಗೆ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 63,
+   "page": "n29",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n29",
+   "text": "ಯಾವ ಕಫು ಹಸಿವಿನ ಕಫು\nಯಾವ ಹಸು ಗೋಕುಲದ ಹಸು\nಯಾವ ಗೋಕುಲ ನಂದಗೋಕುಲ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 64,
+   "page": "n30",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n30",
+   "text": "ಡರ್ರಂ ಬರ್ರಂ ಬೀಸಿ\nಮೂರು ರೊಟ್ಟಿ \"ತಟ್ಟೆ\nಅತ್ತೆಗೊಂದು . ಕೊಟ್ಟು\nಮಾವಂಗೊಂದು ಕೊಟ್ಟು\nತಾನೊಂದ್‌ ತಿಂದು"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 65,
+   "page": "n30",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n30",
+   "text": "ಕಾಲಿ ಹೆಂಡು ಮುಂದಿಟ್ಟು\nಹೊಡೀ ಬೇಡ ಗಂಡ\nಬಡೀ ಬೇಡ ಗಂಡ\nನಿಂಗಿಕ್ಕಿದ್ದೆಲ್ಲ ದಂಡ"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 66,
+   "page": "n31",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n31",
+   "text": "ಮಾಡಬೇಕೆಂದು ಒ\nಪುಸ್ತಕ ಬರೆಸುವ |"
+  },
+  {
+   "book": "ಹಳ್ಳಿಯ ಹಾಡುಗಳು",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 67,
+   "page": "n31",
+   "url": "https://archive.org/details/kvh.halliyahadugalu0000drkr/page/n31",
+   "text": "ಭಾಷಾತಜ್ಞರನ್ನು, ಶಿ ಬ್ಲರ ಅಭಿಪ್ರಾಯ,\nಸಲಹೆ, ಸಹಕಾರಗ ದ್ರಣ ವಿನ್ಯಾಸ,\nಚಿತ್ರಗಳ ಮಹತ್ವ, ಕ ಸಲ ಚರ್ಚಿಸಿ\nಯೋಜನೆಯನ್ನು «"
+  }
+ ]
+}
