@@ -1,7 +1,9 @@
 # Janapada Sanchaya: sources and plan
 
 ## Files
-- `archive-candidates.csv`: Internet Archive, Kannada Wikisource and Wikimedia Commons items to check, made by `scripts/harvest-archive.py`, which the GitHub Actions workflow `janapada-harvest.yml` runs each Monday once it is on the default branch. It searches titles and subjects, so it holds false matches (dasa padagalu, a poet's own songs) and misses books whose titles say nothing about folk songs. Fill the `decision` column by hand. Running the script again keeps the `decision` column and any row no longer found.
+- `archive-candidates.csv`: Internet Archive, Kannada Wikisource and Wikimedia Commons items to check, made by `scripts/harvest-archive.py`, which the GitHub Actions workflow `.github/workflows/harvest.yml` runs each Monday once it is on the default branch. It searches titles and subjects, so it holds false matches (dasa padagalu, a poet's own songs) and misses books whose titles say nothing about folk songs. Fill the `decision` column by hand. Running the script again keeps the `decision` column and any row no longer found.
+- `songs/`: one file per book, made by `scripts/import-archive.py` from the Archive's OCR of each book whose `decision` starts with `import`. The songs go in unreviewed and the site loads every file here at each start. A book's file is never written again, so correct songs in it by hand; delete the file to have the next run make it afresh.
+- `ocr-survey.csv`: for each candidate book, whether the Archive has OCR for it and how many blocks read like songs, with one sample. Use it to choose which books to mark.
 - `pilot-halligara.json`: 12 grinding songs from ಹಳ್ಳಿಗರ ಹಾಡುಗಳು, collected by ಬೆಟಗೇರಿ ಕೃಷ್ಣಶರ್ಮ, proofread against the scan.
 
 ## Load the pilot (Node 22.16 or newer)
@@ -13,6 +15,13 @@
 
 ## Kinds of song
 `kinds.json` lists the kinds of folk song, in groups, each with its Kannada and English name, a short description and the sources it rests on. `left_out` says what was not added and why. The Docker image loads it at each start; `npm run add-kinds -- DATABASE` does the same by hand. A kind that is already there keeps what it has and only gets the fields it lacks. The group goes in `time_period` and the English name in `ankitha_naama`, so a song file's `poet` must be a kind's Kannada name exactly as written in `kinds.json`.
+
+## Marking a book for import
+- `import`: its songs go under ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು until someone sorts them.
+- `import ಸೋಬಾನೆ` (or another kind): its songs go under that kind, which must be written as in `kinds.json`.
+- Mark only books whose words may be copied: public domain, an open licence, or the publisher's or family's permission. Note the permission in the CSV.
+- The import keeps short-lined blocks the OCR read with confidence and drops prose, notes and garbled text. A long ballad comes in as one block per stanza, and some prose can still slip through, so each song needs a look before it is marked reviewed.
+- Old Digital Library of India scans have no OCR on the Archive. The weekly run reads up to 2 such marked books with Tesseract's Kannada model, which is less accurate than the Archive's OCR.
 
 ## What goes in
 - The words of traditional songs, each with book, page and scan link. Who sang or collected it, and the district, when the source says.

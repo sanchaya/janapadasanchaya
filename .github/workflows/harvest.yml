@@ -1,4 +1,5 @@
-# Searches Internet Archive, Kannada Wikisource and Wikimedia Commons for Kannada folk songs and records what is new.
+# Searches Internet Archive, Kannada Wikisource and Wikimedia Commons for Kannada folk songs and records what is new,
+# then takes the songs out of each book marked "import" in the candidate list and adds them, unreviewed, to data-sources/songs/.
 # Run it from the Actions tab, or let it run each Monday. Both need this file on the default branch.
 name: Janapada harvest
 
@@ -15,7 +16,7 @@ concurrency: janapada-harvest
 jobs:
   harvest:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 150
     env:
       FILE: data-sources/archive-candidates.csv
     steps:
@@ -24,13 +25,18 @@ jobs:
         run: |
           echo '### Janapada harvest' >> "$GITHUB_STEP_SUMMARY"
           python3 scripts/harvest-archive.py "$FILE" | tee -a "$GITHUB_STEP_SUMMARY"
+      # Old Digital Library of India scans have no OCR on the Archive; Tesseract reads up to 2 of them a run (about 40 minutes each).
+      - name: Install Tesseract
+        run: sudo apt-get update -q && sudo apt-get install -yq tesseract-ocr tesseract-ocr-kan poppler-utils
+      - name: Take out the songs of the books marked import
+        run: python3 -I scripts/import-archive.py --ocr 2 "$FILE" data-sources/songs | tee -a "$GITHUB_STEP_SUMMARY"
       # The decision column that people fill in is kept from run to run.
       - name: Commit what is new
         run: |
-          git add "$FILE"
+          git add "$FILE" data-sources/songs
           if git diff --cached --quiet; then echo 'Nothing new.' >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
           git config user.name 'Omshivaprakash H L'
           git config user.email '115216+omshivaprakash@users.noreply.github.com'
-          git commit -m 'Janapada harvest: update candidate list'
+          git commit -m 'Janapada harvest: update candidate list and songs'
           git pull --rebase
           git push

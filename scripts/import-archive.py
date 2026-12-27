@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Takes songs out of the Internet Archive's OCR of the books marked "import" in the candidate list, and writes one file
+   per book to data-sources/songs/, in the form that scripts/add-vachanas.js loads. The songs go in unreviewed.
+     python3 -I scripts/import-archive.py data-sources/archive-candidates.csv data-sources/songs
+     python3 -I scripts/import-archive.py --survey data-sources/archive-candidates.csv data-sources/ocr-survey.csv
+   With --ocr N before the paths, up to N marked books that the Archive has no OCR for are read with Tesseract
+   (it needs tesseract-ocr, tesseract-ocr-kan and poppler-utils), as the old Digital Library of India scans need.
+   A file already in data-sources/songs/ is never written again, so hand corrections in it stay.
+   The decision "import" files a book's songs under ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು; "import ಸೋಬಾನೆ" files them under ಸೋಬಾನೆ.
+   Only short-lined blocks that the OCR read with confidence are kept: prose, notes and garbled text are left out."""
+import concurrent.futures, csv, glob, gzip, html.parser, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.parse, urllib.request
+
+UNSORTED = 'ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು'  # not in kinds.json: songs wait here until someone gives them a kind
+try:
+    KINDS = {k['name'][0] for g in json.load(open('data-sources/kinds.json', encoding='utf-8'))['groups'] for k in g['kinds']}
+except FileNotFoundError: KINDS = set()
+KN = re.compile('[\u0c80-\u0cff]')
+SIGN = '\u0c81-\u0c83\u0cbc\u0cbe-\u0cd6\u0ce2\u0ce3'  # signs that must follow a letter
+BAD = re.compile(f'(^|[^\u0c80-\u0cff\u200c\u200d])[{SIGN}]|[\u0cbe-\u0ccc\u0ce2\u0ce3][\u0cbe-\u0ccc\u0ce2\u0ce3]')
+JUNK = re.compile(r'^[\s\d೦-೯.,:;|।॥()\[\]\-–—*"\'‘’“”!?]*$')
+NUMBERING = re.compile(r'^\s*[0-9೦-೯]+\s*[.)]\s*')  # a song's number in the book
+VERSE_NO = re.compile(r'\s*[|।॥]*\s*[0-9೦-೯]+\s*([|।॥]+|$)\s*$', re.M)  # a stanza's or line's number at a line's end
+MARK = re.compile(r'\s*[*†]+')  # footnote marks
+GLOSS = re.compile(r'^\S+(\s\S+)?\s*[-–—]\s*\S', re.M)
+end = lambda m: ' ॥' if m[1] else ''
+MIN_CONF, MAX_AVG_LINE, LINES = 75, 42, (2, 24)
+OCR_LEFT = 0
+
+def fetch(url, tries=4):
+    request = urllib.request.Request(url, headers={'User-Agent': 'janapada-sanchaya-import/1.0'})
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(request, timeout=120) as r:
+                data = r.read()
+            return gzip.decompress(data) if data[:2] == b'\x1f\x8b' else data
+        except urllib.error.HTTPError as e:
+            if e.code == 404: return None
+            problem = e
+        except OSError as e:
+            problem = e
+        if attempt == tries - 1: raise problem
+        time.sleep(10 * (attempt + 1))
+
+class Hocr(html.parser.HTMLParser):
+    """pages: for each ocr_page, its paragraphs; a paragraph is a list of lines, a line a list of (word, confidence)."""
+    def __init__(self):
+        super().__init__(); self.pages, self.stack, self.word = [], [], None
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs); cls = a.get('class', '')
+        self.stack.append(cls)
+        if cls == 'ocr_page': self.pages.append([])
+        elif cls == 'ocr_par' and self.pages: self.pages[-1].append([])
+        elif cls == 'ocr_line' and self.pages and self.pages[-1]: self.pages[-1][-1].append([])
+        elif cls == 'ocrx_word':
+            m = re.search(r'x_wconf (\d+)', a.get('title', ''))
+            self.word = ['', int(m[1]) if m else 0]
+    def handle_endtag(self, tag):
+        cls = self.stack.pop() if self.stack else ''
+        if cls == 'ocrx_word' and self.word is not None:
+            if self.pages and self.pages[-1] and self.pages[-1][-1] and self.word[0].strip():
+                self.pages[-1][-1][-1].append((self.word[0].strip(), self.word[1]))
+            self.word = None
+    def handle_data(self, data):
+        if self.word is not None: self.word[0] += data
+
+def songs(pages):
+    """(page index, text) for each block that reads like a song. Also returns how many blocks were looked at."""
+    kept, seen = [], 0
+    for i, paragraphs in enumerate(pages):
+        for par in paragraphs:
+            lines = [l for l in par if l and not JUNK.match(t := ' '.join(w for w, _ in l)) and KN.search(t)]
+            if not lines: continue
+            seen += 1
+            words = [w for l in lines for w in l]
+            text = '\n'.join(' '.join(w for w, _ in l) for l in lines)
+            letters = re.sub(r'[\s\d೦-೯.,:;|।॥()\[\]\-–—*"\'‘’“”!?]', '', text)
+            if not (LINES[0] <= len(lines) <= LINES[1]) or len(words) < 4 or not letters: continue
+            if sum(map(len, KN.findall(text))) / len(letters) < 0.97: continue
+            if sum(c for _, c in words) / len(words) < MIN_CONF: continue
+            if len(BAD.findall(text)) > len(letters) / 200: continue
+            if sum(len(l) for l in text.split('\n')) / len(lines) > MAX_AVG_LINE: continue  # prose, not verse
+            # Sentences, notes, references and glosses: lines that end in a full stop, figures, brackets.
+            if sum(l.rstrip(' "”’').endswith('.') for l in text.split('\n')) > len(lines) / 3 or re.search(r'[0-9()\[\]:]', NUMBERING.sub('', text)): continue
+            if len(re.findall(r'[೦-೯]+\s*\.', text)) > 1: continue  # a list of contents
+            text = MARK.sub('', VERSE_NO.sub(end, NUMBERING.sub('', text)))
+            if GLOSS.search(text) or re.search(r'[೦-೯]{3}', text): continue  # a word list with meanings, an address or a year
+            if re.search(r'ಡಾ\.|ಶ್ರೀಮತಿ|ಪ್ರೊ\.', text): continue  # names of the editors and the committee
+            kept.append((i, text))
+    return kept, seen
+
+def book(identifier, ocr=False):
+    item = json.loads(fetch(f'https://archive.org/metadata/{identifier}') or b'{}')
+    meta = item.get('metadata', {})
+    hocr = fetch(f'https://archive.org/download/{identifier}/{identifier}_hocr.html')
+    numbers = json.loads(fetch(f'https://archive.org/download/{identifier}/{identifier}_page_numbers.json') or b'{}').get('pages', [])
+    if hocr is None: return meta, tesseract(identifier, item.get('files', [])) if ocr else None, numbers
+    parser = Hocr(); parser.feed(hocr.decode('utf-8', 'replace'))
+    return meta, parser.pages, numbers
+
+def tesseract(identifier, files):
+    """Pages of the item's PDF read with Tesseract's Kannada model, page n of the PDF being page n of the scan."""
+    global OCR_LEFT
+    pdf = next((f['name'] for f in files if f['name'].lower().endswith('.pdf')), None)
+    if not pdf or OCR_LEFT < 1 or not shutil.which('tesseract'): return None
+    OCR_LEFT -= 1  # a book takes Tesseract several minutes, so each run reads only a few
+    with tempfile.TemporaryDirectory() as d:
+        with open(f'{d}/book.pdf', 'wb') as f: f.write(fetch(f'https://archive.org/download/{identifier}/' + urllib.parse.quote(pdf)))
+        subprocess.run(['pdftoppm', '-r', '300', '-gray', '-png', f'{d}/book.pdf', f'{d}/p'], check=True)
+        def read(img):
+            p = Hocr(); p.feed(subprocess.run(['tesseract', img, '-', '-l', 'kan', 'hocr'], capture_output=True, text=True, check=True).stdout)
+            return p.pages[0] if p.pages else []
+        with concurrent.futures.ThreadPoolExecutor(os.cpu_count()) as pool:
+            return list(pool.map(read, sorted(glob.glob(f'{d}/p-*.png'))))
+
+one = lambda v: (v[0] if isinstance(v, list) else v or '').strip()
+
+def cited():
+    """Identifiers and book names the files in data-sources already use."""
+    ids, names = set(), set()
+    for path in glob.glob('data-sources/*.json') + glob.glob('data-sources/songs/*.json'):
+        with open(path, encoding='utf-8') as f: data = json.load(f)
+        ids |= {m[1] for v in data.get('vachanas', []) if (m := re.search(r'/details/([^/]+)', v.get('url', '')))}
+        names |= {b['book_volume'] for b in data.get('books', [])}
+    return ids, names
+
+def write(identifier, decision, folder, ocr):
+    meta, pages, numbers = book(identifier, ocr)
+    if pages is None: return f'{identifier}: the Archive has no OCR for it' + ('' if ocr else '; it waits for a run with Tesseract')
+    found, seen = songs(pages)
+    if not found: return f'{identifier}: none of {seen} blocks read as a song'
+    ids, names = cited()
+    title = one(meta.get('title')) or identifier
+    volume = title if title not in names else f'{title} ({identifier})'
+    kind = decision[len('import'):].strip() or UNSORTED
+    if kind != UNSORTED and kind not in KINDS: return f'{identifier}: "{kind}" is not a kind in data-sources/kinds.json'
+    leaf = lambda i: (numbers[i].get('pageNumber') if i < len(numbers) else '') or f'n{i}'
+    data = {
+        'books': [{'book_name': title, 'book_volume': volume, 'author': one(meta.get('creator')), 'publisher': one(meta.get('publisher')), 'published_year': one(meta.get('date'))[:4]}],
+        'people': [{'name': kind, 'book': volume, 'information': 'ಯಾವ ಬಗೆಯ ಹಾಡು ಎಂದು ಇನ್ನೂ ಗುರುತಿಸಿಲ್ಲ.' if kind == UNSORTED else ''}],
+        'vachanas': [{'book': volume, 'poet': kind, 'number': n, 'page': str(leaf(i)), 'url': f'https://archive.org/details/{identifier}/page/n{i}', 'text': text}
+                     for n, (i, text) in enumerate(found, 1)],
+    }
+    with open(os.path.join(folder, identifier + '.json'), 'w', encoding='utf-8') as f: json.dump(data, f, ensure_ascii=False, indent=1)
+    return f'{identifier}: {len(found)} songs from {seen} blocks'
+
+def main(args):
+    survey = args[0] == '--survey'
+    if survey: args = args[1:]
+    global OCR_LEFT
+    if args[0] == '--ocr': OCR_LEFT, args = int(args[1]), args[2:]
+    rows = list(csv.DictReader(open(args[0], newline='', encoding='utf-8')))
+    if survey:
+        def look(r):
+            try: _, pages, _ = book(r['identifier'])
+            except OSError: pages = None
+            found, seen = songs(pages) if pages else ([], 0)
+            print(r['identifier'], len(found), flush=True)
+            return {'kind': r['kind'], 'identifier': r['identifier'], 'title': r['title'], 'creator': r['creator'], 'date': r['date'][:4],
+                    'licenseurl': r['licenseurl'], 'sok': 'yes' if 'ServantsOfKnowledge' in r['collection'] else '',
+                    'hocr': 'yes' if pages else 'no', 'pages': len(pages or []), 'blocks': seen, 'songs': len(found),
+                    'sample': found[len(found) // 2][1].replace('\n', ' / ') if found else ''}
+        todo = [r for r in rows if r['mediatype'] == 'texts' and r['kind'] in ('song-book', 'related', 'study', 'thesis')]
+        with concurrent.futures.ThreadPoolExecutor(4) as pool: out = list(pool.map(look, todo))
+        with open(args[1], 'w', newline='', encoding='utf-8') as f:
+            w = csv.DictWriter(f, fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
+        return
+    os.makedirs(args[1], exist_ok=True)
+    ids, _ = cited()
+    for r in rows:
+        decision = r['decision'].strip()
+        if not decision.startswith('import') or r['mediatype'] != 'texts': continue
+        if r['identifier'] in ids or os.path.exists(os.path.join(args[1], r['identifier'] + '.json')): continue
+        try:
+            result = write(r['identifier'], decision, args[1], OCR_LEFT > 0)
+            print(result, flush=True)
+        except OSError as e: print(f'{r["identifier"]}: skipped this time, {e}')  # the next run tries again
+
+def check():
+    page = """<div class='ocr_page'><p class='ocr_par'><span class='ocr_line'><span class='ocrx_word' title='x_wconf 95'>೧೨</span></span></p>
+      <p class='ocr_par'><span class='ocr_line'><span class='ocrx_word' title='x_wconf 90'>ಸಣ್ಣಂಗಿ</span> <span class='ocrx_word' title='x_wconf 88'>ಸರದಾರ</span></span>
+        <span class='ocr_line'><span class='ocrx_word' title='x_wconf 92'>ಚಿನ್ನದಾ</span> <span class='ocrx_word' title='x_wconf 91'>ಚೌಕ</span></span></p>
+      <p class='ocr_par'><span class='ocr_line'><span class='ocrx_word' title='x_wconf 40'>ಾಕ್ಷ</span> <span class='ocrx_word' title='x_wconf 30'>ರ</span></span>
+        <span class='ocr_line'><span class='ocrx_word' title='x_wconf 35'>ಿಮಿ</span></span></p></div>"""
+    p = Hocr(); p.feed(page)
+    assert songs(p.pages) == ([(0, 'ಸಣ್ಣಂಗಿ ಸರದಾರ\nಚಿನ್ನದಾ ಚೌಕ')], 2), songs(p.pages)
+    assert GLOSS.search('ಕೆಂದಾವು - ಕೆಂಪು ಬಣ್ಣದ ಹಸು') and not GLOSS.search('ಗಾಳಿ ನಾನಲ್ಲ ಪೀಡೇಯು ನಾನಲ್ಲ')
+    assert VERSE_NO.sub(end, 'ಹೋಗಿರುವಾರ ೭೮') == 'ಹೋಗಿರುವಾರ'
+    assert MARK.sub('', VERSE_NO.sub(end, 'ಮುಂದೆ ನಿಂತಿರಲು ನುಡಿಸಿದ | ೩॥\nಹೆಗ್ಗಿ* ಬೆಡ್ನಾರಾ*')) == 'ಮುಂದೆ ನಿಂತಿರಲು ನುಡಿಸಿದ ॥\nಹೆಗ್ಗಿ ಬೆಡ್ನಾರಾ'
+    assert BAD.search('ಾಕ') and BAD.search('ಕಾೆ') and not BAD.search('ಕಾಕೆ ಹಿಂಡು')
+
+if __name__ == '__main__':
+    check()
+    if sys.argv[1:] != ['--check']: main(sys.argv[1:])
