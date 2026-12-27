@@ -1,0 +1,396 @@
+{
+ "books": [
+  {
+   "book_name": "Janapada Haadugalalli Naragunda Babasaheba",
+   "book_volume": "Janapada Haadugalalli Naragunda Babasaheba",
+   "author": "Dr. Somasekhara Imrapura",
+   "publisher": "Karnataka Vishwavidyalaya Dharawada",
+   "published_year": "1986"
+  }
+ ],
+ "people": [
+  {
+   "name": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "information": "ಯಾವ ಬಗೆಯ ಹಾಡು ಎಂದು ಇನ್ನೂ ಗುರುತಿಸಿಲ್ಲ."
+  }
+ ],
+ "vachanas": [
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 1,
+   "page": "n3",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n3",
+   "text": "ಜಾನಫದ ಹಾಡುಗಳಲ್ಲಿ\nನರಗುಂದ ಬಾಬಾಸಾಫೇಬ"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 3,
+   "page": "n9",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n9",
+   "text": "ಜಾನಪದ ನರಗುಂದ ಮತ್ತು ಬಾಬಾಸಾಹೇಬ\nಕ್ರಾಂತಿವೀರ ದೊರೆ ಬಾಬಾಸಾಹೇಬ\nಬಾಬಾಸಾಹೇಬ ಮತ್ತು ಜನಪದ ಭಾವಸಂಪತ್ತು\nಉಪಸಂಹಾರ"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 5,
+   "page": "೭",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n16",
+   "text": "ಜಾನಪದ ನರಗುಂದ\nಮತ್ತ್ತು ಬಾಬಾಸಾಹೇಬ"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 8,
+   "page": "9",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n18",
+   "text": "“ಹೆರವರ ಆಳಾಗಿ ಬಾಳೋದಕ್ಕಿಂತ\nಮರಣವೇ ಲೇಸು”"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 9,
+   "page": "9",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n18",
+   "text": "ಎಂದು ಉಗ್ಗಡಿಸಿದ ಬಾಬಾಸಾಹೇಬನಂಥ “ನರವೀರರು\nಭಾರತ ರಾಷ್ಟ್ರದೊಳಗ ತಿರುತಿರುಗಿ ಹುಟ್ಟಿ ಬರಲಿ ! ಬಂದು\nಮೆರಸಲಿ ಮರ್ತ್ಯದೊಳಗ ನಾಡಿನಾ ಹೆಸರಾ'--ಎಂಬುದು\nಜಾನಪದರ ತೀರದಾಸೆ. ಅಷ್ಟೇ ಅಲ್ಲ; ಹಾಡಿನ ಕೊನೆಯಲ್ಲಿ\n“ಕವಿ ಹೆಸರು ಯಾತಕ್ಕೆ ಬೇಕು ವೀರರ ಹೆಸರಿನ ಹಾಡ\nಸಾಕು”"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 10,
+   "page": "9",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n18",
+   "text": "“ವೀರರ ಕಥೆ ಕೇಳಿ ಜನ ಶೂರರಾಗಿ ಬಾಳಿದರ\nಕವಿಗಾರಗದs ಒಂದು ಉಪಕಾರಾ\""
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 11,
+   "page": "೧೨",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n21",
+   "text": "ಕ್ರಾಂತಿವೀರ ದೊರೆ ಬಾಬಾಸಾಹೇಬ\n೩. ಕ್ರಾಂತಿವೀರ ದೊರೆ ಬಾಬಾಸಾಹೇಬ"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 12,
+   "page": "೧೨",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n21",
+   "text": "“ಕರ್ನಾಟಕದ ಕ್ರಾಂತಿವೀರಾ, ಸ್ವ್ತದೇಶಾಭಿಮಾನಿ\nಸಾಹಸಗಾರ ಸಮರಧೀರಾ,\nಬ್ರಿಟೀಷರ ಬಿಂಕ ಬಿಡಿಸಿದ ಬಹದೂರಾ”"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 13,
+   "page": "೧೨",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n21",
+   "text": "ನರಗುಂದದ ಇತಿಹಾಸಿಕ ಘಟನೆಯ ಬೀಜ ಸದೃಶವಾದ\nವಿಷಯವನ್ನು ಹಾಡಿನ ಮೂಲಕ ಸಂಕ್ಷೇಪಿಸಿ ಹೇಳಿದ ಜಾನಪದ\nರೀತಿಯಿದು."
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 14,
+   "page": "೧೨",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n21",
+   "text": "“ಹಾಳಾತೊ ಕೇಳಿರಿ ನರಗುಂದ\nಮೋಸಗಾರ ನೀಚ ಜನರಿಂದ”"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 17,
+   "page": "2೧",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n30",
+   "text": "ಸಾಹೇಬನ ವೇಷಭೂಷಣಗಳೂ ಅಲ್ಲಿ ನೋಡ\nಸಿಗುತ್ತವೆಂಬ ಹೇಳಿಕೆಗಳನ್ನೂ ಇತ್ತೀಚಿಗೆ ಕೇಳಿ\nತಿಳಿದಿದ್ದೇನೆ."
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 18,
+   "page": "2೧",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n30",
+   "text": "ಬಾಬಾಸಾಯ್ದ ದೌಲತ್ತು ಬಿಟ್ಟು ಹ್ವಾದಾ\nದೇವಾಜಿ ಹೊಂಡ ಮುಳುಗಿದಾ-\nಒಂದು ಹಾಡು ತಿಳಿಸುವ ವಿಚಾರ."
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 19,
+   "page": "2೧",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n30",
+   "text": "ಸೊಸೆಯ ಹೆಸರು 'ಸಾವಿತ್ರಿಬಾಯಿ' ಎಂದು\nಎಲ್ಲ ಹಾಡುಗಳ ಅಭಿಪ್ರಾಯವಿದ್ದರೆ-ಒಂದರಲ್ಲಿ\n\" ಲಕ್ಷ್ಮೀಬಾಯಿ ' ಎಂದಿದೆ. ಅದು ಸಾವಿತ್ರಿ\nಬಾಯಿಗೆ ಸಂಬಂಧಿಸಿದ ವಿಶೇಷಣವಾಗಿರಬಹು\nದೇನೋ !"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 20,
+   "page": "22",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n31",
+   "text": "ಬಾಬಾಸಾಹೇಬನ ಮರೆಣ ಹಾಗೂ ಸಂಸ್ಥಾನದ\nಪತನದ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ವಿಚಾರಿಸಬಹುದಾದ\nಒಂದು ತ್ರಿಪದಿಯ ಬಗ್ಗೆ ಹಾಡುಗಳಲ್ಲಿ, ಘಟನಾ\nವಳಿಗಳಲ್ಲಿ ಯಾವ ವಿಶಿಷ್ಟ ವಿಚಾರವೂ ತಿಳಿಯದು."
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 21,
+   "page": "22",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n31",
+   "text": "-ಇದೇ ಆ ತ್ರಿಪದಿ\nಹೂಲಿಸ್ವಾಮಿಗಳ ಶಾಪದ ಸಂಗತಿಯನ್ನು"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 22,
+   "page": "22",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n31",
+   "text": "ಹಂತೀಪದದ ಒಂದು ತ್ರಿಪದಿ ಮಾತ್ರ ತಿಳಿಸು\nತ್ತದೆ. ಈ ತ್ರಿಪದಿಗೆ ಹಿನ್ನೆಲೆಯ ವಿಚಾರಕ್ಕೆ"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 24,
+   "page": "೨೪",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n33",
+   "text": "೪, ಬಾಬಾಸಾಹೇಬ ಮತ್ತು\nಜನಪದ ಭಾವಸಂಪತ್ತು"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 25,
+   "page": "೨೬",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n35",
+   "text": "“ಕ್ಯಾಟಿ ಬಿದಾ ವಂತ ಕಾ ಟೀಯ ಕಟ್ಟಿಸಿದ\nಎ ವ"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 26,
+   "page": "27",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n36",
+   "text": "“ಬಂಗಾರದ ಹೊಗಿ ಹಾಯುವಂಥ\nಸಿಂಗಾರ ನಾಡಂ ನರಗುಂದ\nಹ್ಯಾಂಗಾರ ಮಾಡಿ ನುಂಗೋಣಂದ್ರೋ ಇಂಗ್ರಜರು”"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 27,
+   "page": "27",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n36",
+   "text": "ಎಂದೊಬ್ಬ ಹಾಡುಗಾರ ತನ್ನ ಅಚ್ಚರಿ ಹಾಗೂ ಅಸಮಾಧಾನ\nವನ್ನು ವ್ಯಕ್ತಪಡಿಸಿದ್ದಾನೆ ಅಷ್ಟೇ ಅಲ್ಲ;"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 29,
+   "page": "೨೮",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n37",
+   "text": "ರಾಜಮಾತಾನೊಡಗೊಂಡ ರಾಜಾರಾಣಿ ಕೂಡಿಕೊಂಡ\nಧರ್ಮದಿಂದ ರಾಜ್ಯವ ನಡೆಸುವರಾ,"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 30,
+   "page": "೨೮",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n37",
+   "text": "ದೇವರಿಲ್ಲದ ಗುಡಿ ನೀರಿರದ ಸರೋವರ\nಆದಾಂಗ ಅರಸರ ಜೀವಮಾನಾ”"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 31,
+   "page": "೨೮",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n37",
+   "text": "ಎಂದು ಹೇಳುವಲ್ಲಿ, ಅರಸರ ಭವಿಷ್ಯವನ್ನೇ ಅನುಕಂಪೆಗೆ ಒಳಗು\nಮಾಡಿಕೊಂಡದ್ದು ಜಾನಪದ ಹಾಡುಗಾರನ ಅನುಭವ ಹಾಗೂ\nಔನ್ನತ್ಯಕ್ಕೆ ಸಾಕ್ಷಿಯಾಗಿದೆ."
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 33,
+   "page": "೨೯",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n38",
+   "text": "ಹಾಲು ಕಾಸೊತ್ತಿಗೆ ಹಾಳಾತ ನರಗುಂದ\nಹಾವಳಿ ಬಂದಿದ್ದ ಅರಿಯರ | ನರಗುಂದ\nಹರದ್ಮಾರವರ ಕೈಸೆರಿಯ !"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 34,
+   "page": "೩೦",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n39",
+   "text": "ಹಣ್ಣು ಮೆಣಸಿನಕಾಯಿ ಎಣ್ಣಾ A ಕರದಾಂಗ\nಅನ್ಯಾಯ್ದ ಊರು ಧಾರವಾಡ |! ನರಗುಂದದ\nಹೆಣ್ಣು ಮಕ್ಕಳ ಗೋಳು ತಟ್ನ್ಲವ್ವಾ |”"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 35,
+   "page": "31",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n40",
+   "text": "ಬಾಬಾಸಾಹೇಬನು ತನ್ನ \"ಮಡದಿ ಮಕ್ಕಳ ಬಿಟ್ಕ'\n'ಹಡೆದ ತಾಯಿಯ ಬಿಟ್ಟ'-ಕಡೆಗೆ ತನ್ನ ನಾಡಿನ ಆಶೆಯನ್ನೇ\nಬಿಟ್ಟು' ಹೊರಟದ್ದನ್ನು ಹಾಡುಗಳು ಹೃದಯತುಂಬಿ ಬಣ್ಣಿ\nಸಿವೆ. ಕೊನೆಗೆ 'ಕೇಡೀಗೆ ಬಿಟ್ಟ ನರಗುಂದ' ಎಂಬ ಐತಿ\nಹಾಸಿಕ ಸತ್ಯವನ್ನು ತಿಳಿಸುತ್ತಾ"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 37,
+   "page": "೩೨",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n41",
+   "text": "“ಗಚ್ಚಿನ ಕಟ್ಟೆಂತ ಮೆಚ್ಚಿ ಕೂಂಡ್ರಲಿಲ್ಲ\nಉಕ್ಕೀನ ಗುಂಡ ಎಸದಾವ | ಬಾಬಾಸಾಬ\nಹಕ್ಕಾಗಿ ಬಾಯ ಬಿಡತಾನ |"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 38,
+   "page": "೩೩",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n42",
+   "text": "“ಭಂಟರೆಲ್ಲಾ ಕೂಡಿಕೊಂಡು ಹೊಂಟುಬಂದರಾಗಳೆ\nತುಡುಗ ಇಂಗ್ಲೀಷರನ್ನ ಹುಡುಕುತಾ\nಇದರೀಗೆ ಬಂದವರನ್ನ ಚದುರಿಸಿ ನಡೀತಿದ್ರು\nಒದು ಕೊಲ್ಲತಿದ್ರು ಹಲ್ಲ ಕಡಿಯುತಾ"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 39,
+   "page": "೩೩",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n42",
+   "text": "ಗದ್ರಲದಾಗ. ತಾ ಎದ್ದು ಒಡಿ ಹೋಗಿ ಮ್ಮಾನಸನ್ನ\nಅಡ ಗಡಗಡಾ ನಡಗುತ\nಮಾರುತಿ ಗುಡಿಯೊಳಗ ಅಡಗಿಕೊಂಡು ಗುಡಿ\nಜಂತೀ ಹಿಡದ ಬಿದ್ದಾನೊ ಜೋತಾ\nವೀರ ಅಭಿಮನ್ಮು ರಣದಾಗ ಹೊಕ್ತಾಂಗ\nವಿಷ್ಣು ಹೊಕ್ಕನಪ್ಪಾ ಹುಡುಕುತಾ"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 40,
+   "page": "೩೩",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n42",
+   "text": "ತೊಗಲಬಾವಲಿ ಹಾಂಗ ಜೋತಾಡೋ ಹೇಡಿನ್ನ\nಜಗ್ಗಿ ಕೆಡವಿದ ಹಲ್ಲ ಕಡಿಯುತಾ |\nಮ್ಯಾನಸನ್ನ ಕಾಲಿಗೆ ಬಿದ್ದ ಕ್ಷಮಾ ಬೇಡತಿದ\nಮಾಡಿ ನಮಸ್ಕಾರ | ಜೀವದಾನ ಮಾಡಿದರ ಘೋರಾ"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 41,
+   "page": "೩೩",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n42",
+   "text": "ಹೇಡಿ ಅಂದ ವಿಷ್ಣು ನಾಕ ಒದ್ದ ಜುಟ್ಲಾ ಹಿಡಿದಿದ್ದ\nರುದ್ರನವತಾರ ರುಂಡಾ ಹಾರಿಸಿದಾನು ಗಂಭೀರಾ"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 42,
+   "page": "೩೩",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n42",
+   "text": "ಆದರೇನು ಸುತ್ತಹುಲಿ ಹತ್ತು-ನಡುಕ\nಒಂದು ಕುರಿಯು ಸಿಕ್ಕುಬಿತ್ತು"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 43,
+   "page": "೩೩",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n42",
+   "text": "ಗುಂಡ\" ಹಾರಿಸತಾನ ಸುತ್ತಮುತ್ತು ಮ್ಯಾನ\nಸನ್ನ ಕೂಗತಾನ ನಿಂತು"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 44,
+   "page": "34",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n43",
+   "text": "ಆಗ ಬಾಬಾಸಾಯ್ದ ಹೇಳ್ತಾನ ಮತ್ತು-ನುಚ್ಚು\nಹರಿಮರಿಯಾಗಲಿ ಈ ಹೋತು\nಬಾಬಾಸಾಹೇಬನ ನುಡಿ ಗವಿಗೆ ಬಿತ್ತು\nಮ್ಯಾನಸನ್ನನ ಕೆಲಸ ಮುಗಿದು ಹೋತು ।"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 45,
+   "page": "34",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n43",
+   "text": "ಅಡಗಿ ಕುಂತೀ ಯುದ್ವಕ ಬಾರೋ ಗಡಾ\nಮ್ಯಾನಸನ್ನನ ಗತಿ ಮೊದಲ ಮುಗಿದು ಹೋಗಿತ್ತೋ\nಮೂಲ್ಯ್ಮಾಗ ಕುಂತು ನಡಗತಿದ್ದಾ ಮೂಢಾ-ವಿಷ್ಣು\nಎಳದು ತಂದು ಮ್ಯಾನಸನ್ನಂದು ಕೊಯ್ದ ರುಂಡಾ |"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 47,
+   "page": "೩೫",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n44",
+   "text": "“ಮುಚ್ಚಿದ ಕ್ಯಾಟಿ ಬಾಗಲಾ ತೆಗೆಯಲಿಲ್ಲಾ\nಹುಚನಾಂಗ ದೊರಿ ಎತ್ತೋ ಹೋದನಲ್ಲಾ”"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 48,
+   "page": "೩೫",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n44",
+   "text": "“ಊರ, ಅರಸ ಹೋಗ್ಯಾನ ಯಾವಕಡೆ ಆದಗಪ್ಪಾ\nಮಂಗಳವಾರದಿನಾ ಊರಾಗ ಹಚ್ಚಲಲ್ಲ ದೀಪಾ"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 49,
+   "page": "37",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n46",
+   "text": "ಒಂದು ಲಡಾಯಿ ಆತು ಊರ ಬದೀಲಲಿ\nಹರಿದೀತು ನೆತ್ತರ ಕಾವಲಿ\nಮುಂದಾಗುವಂಥಾದ್ದು ತೀಳಿಲಿಲ್ಲ ಆಟ"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 50,
+   "page": "37",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n46",
+   "text": "ಆಗಲಿಲ್ಲ ತಡಾ ಗಡ ತಗೊಂಡಾರೋ ಗಳಿಗ್ಕಾಗ\nಮುಗಿಬಿದು ಹೊಕ್ಕಾರೋ ಊರಾಗ |\nಕುರಿಕೋಳಿ ಕಡಿದು ಕೆಟ್ಟ ಕೆಲಸಾ"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 51,
+   "page": "೩೮",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n47",
+   "text": "ನರಗುಂದ ಇಂಗ್ರಜಾ ತೊಗೊಂಡ ಮಂಗಳವಾರ\nದಿವಸಾ |”"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 52,
+   "page": "39",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n48",
+   "text": "ಎಂದು ಮುಂತಾದ ಸೂಕ್ಷ ವಿವರಗಳನ್ನೆ ಲ್ಲವನ್ನೂ ಹಾಡುಗಳು\nಹೆಕ್ಕಿ ಕೊಂಡಿವೆ. ಕೊನೆಗೆ"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 53,
+   "page": "39",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n48",
+   "text": "“ಅಯ್ಯೋ ಎಂಥಾದ್ದು ನರಗುಂದ ಹಲ್ಲಾ\nದಾನವರಿಗೆ ದಯಾ\" ಮಯಾ ಇಲ್ಲಾ”"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 54,
+   "page": "39",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n48",
+   "text": "ಕಾಲಿಜ್ಞಾ ನ ತಿಳಿದ ಅವರು ನರಗುಂದದ ಭವಿಷ್ಯದ ಬಗೆಗಿನ\nಭಾವನೆಯನ್ನು ಸೂತ್ರಪ್ರಾಯವಾಗಿ ಹೇಳಿದುದು ಅರ್ಥ\nಪೂರ್ಣವಾಗಿದೆ."
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 55,
+   "page": "39",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n48",
+   "text": "ಹೀಂಗ ಸಾರಿದ ಕಾಲಜ್ಞಾನವನಾ ನಿಜ\nಮಾಡಿದರೋ ಇಂಗ್ರೇಜಿ ಜನಾ !"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 56,
+   "page": "39",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n48",
+   "text": "“ನರಗುಂದ ಹಾಳಾತ ಪುಣ್ಮೇಕ ಸೂರ್ಕಾತ\nಸುತ್ತ ಹಳ್ಳಿಗೆ ಹೆಸರಾತ। ಕಲಕೇರಿ\nತಟ್ಟಿದ ಮನಿಗೆ ಕದವಾತ”"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 57,
+   "page": "n50",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n50",
+   "text": "“ಹೆಸರೀಗೆ ನರಗುಂದ ಮೊಸರೀಗೆ ನೀರಿಲ್ಲ\nಕುಸುರದ ಸಿಂಬಿ ಬರಿಗೊಡ |! ಇಟಗೊಂಡು\nಉಸುರಂತ ಬಾವಿ ಇಳಿದಾರೊ |”"
+  },
+  {
+   "book": "Janapada Haadugalalli Naragunda Babasaheba",
+   "poet": "ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು",
+   "number": 58,
+   "page": "n52",
+   "url": "https://archive.org/details/crmn.janapadahaadugal0000drso/page/n52",
+   "text": "ಜನಪದ ತ್ರಿಪದಿಗಳಲ್ಲಿ ಜೀವನ ಮೌಲ್ಯ\nಮ ಬಿ. ಹೊಗಾರ"
+  }
+ ]
+}
