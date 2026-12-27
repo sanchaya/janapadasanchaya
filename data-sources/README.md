@@ -19,6 +19,8 @@
 ## Marking a book for import
 - `import`: its songs go under ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು until someone sorts them.
 - `import ಸೋಬಾನೆ` (or another kind): its songs go under that kind, which must be written as in `kinds.json`.
+- `import whole ಲಾವಣಿ`: each ballad is kept whole, for books that print the ballad's name at the top of its pages and the book's at the top of the others, as the Mysore University lavani books do. A ballad whose name heads only one page joins the one before it.
+- A song file that is changed by hand, or taken out so the next run writes it again, replaces what the site has from that book once `scripts/clean-imports.js` runs under a new name in the `Dockerfile`. Songs someone has reviewed, noted or suggested a change to are kept.
 - Mark only books whose words may be copied: public domain, an open licence, or the publisher's or family's permission. Note the permission in the CSV.
 - The import keeps short-lined blocks the OCR read with confidence and drops prose, notes and garbled text. A long ballad comes in as one block per stanza, and some prose can still slip through, so each song needs a look before it is marked reviewed.
 - Old Digital Library of India scans have no OCR on the Archive. The weekly run reads up to 2 such marked books with Tesseract's Kannada model, which is less accurate than the Archive's OCR.

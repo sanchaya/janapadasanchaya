@@ -7,6 +7,7 @@
    (it needs tesseract-ocr, tesseract-ocr-kan and poppler-utils), as the old Digital Library of India scans need.
    A file already in data-sources/songs/ is never written again, so hand corrections in it stay.
    The decision "import" files a book's songs under ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು; "import ಸೋಬಾನೆ" files them under ಸೋಬಾನೆ.
+   "import whole ಲಾವಣಿ" keeps each ballad whole, for books that print its name at the top of its pages.
    Only short-lined blocks that the OCR read with confidence are kept: prose, notes and garbled text are left out."""
 import concurrent.futures, csv, glob, gzip, html.parser, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.parse, urllib.request
 
@@ -89,6 +90,55 @@ def songs(pages):
             kept.append((i, text))
     return kept, seen
 
+def verse(lines):
+    """The cleaned text of a paragraph if it reads as lines of a ballad, else None. Laxer than songs(): a ballad's stanza may be one line."""
+    text = '\n'.join(' '.join(w for w, _ in l) for l in lines)
+    words = [w for l in lines for w in l]
+    letters = re.sub(r'[\s\d೦-೯.,:;|।॥()\[\]\-–—*"\'‘’“”!?]', '', text)
+    if len(words) < 2 or not letters or sum(map(len, KN.findall(text))) / len(letters) < 0.95: return None
+    if sum(c for _, c in words) / len(words) < MIN_CONF - 10 or len(BAD.findall(text)) > len(letters) / 100: return None
+    if sum(len(l) for l in text.split('\n')) / len(lines) > MAX_AVG_LINE: return None
+    if sum(l.rstrip(' "”’').endswith('.') for l in text.split('\n')) > len(lines) / 3: return None
+    text = MARK.sub('', VERSE_NO.sub(end, NUMBERING.sub('', text)))
+    if re.search(r'[0-9()\[\]:]', text) or GLOSS.search(text) or re.search(r'ಡಾ\.|ಶ್ರೀಮತಿ|ಪ್ರೊ\.', text): return None
+    return text
+
+def ballads(pages, title):
+    """(page index, text) for each whole ballad, in a book that prints the ballad's name at the top of its pages and the
+       book's name at the top of the others, as the Mysore University lavani books do. A ballad runs from the first page
+       with its name to the page before the next name; its stanzas are kept apart by an empty line.
+       shortcut: a ballad whose name heads only one page joins the one before it; mark such books plain "import" instead."""
+    import difflib
+    key = lambda t: re.sub(r'[^\u0c80-\u0cff ]', '', re.sub(r'[\s.|]+[0-9೦-೯]+[\s.|]*$', '', t)).strip() + (m[1] if (m := re.search(r'[-–]\s*([೦-೯0-9])\s*$', t)) else '')
+    like = lambda a, b: difflib.SequenceMatcher(None, a, b).ratio() >= 0.6
+    heads = []  # per page: the key of its top line, if that line can be a name
+    for paragraphs in pages:
+        top = [' '.join(w for w, _ in par[0]) for par in paragraphs[:3] if len(par) == 1 and par[0]]
+        top = [k for t in top if (k := key(t)) and len(k.split()) <= 4 and not JUNK.match(t)]
+        heads.append(next((k for k in top if not like(k, key(title)) and not like(k, key(title).split()[0])), None))
+    names = []  # [key, pages it heads]
+    for k in filter(None, heads):
+        if (n := next((n for n in names if like(n[0], k)), None)): n[1] += 1
+        else: names.append([k, 1])
+    names = [n[0] for n in names if n[1] > 1]
+    found, now, start, body, seen = [], None, 0, [], [0]
+    def close():  # a front matter, preface or glossary page set is mostly prose, so few of its lines are kept
+        kept = sum(t.count('\n') + 1 for t in body)
+        if now and kept >= 40 and kept >= 0.6 * seen[0]: found.append((start, '\n\n'.join(body)))
+    for i, paragraphs in enumerate(pages):
+        name = next((n for n in names if heads[i] and like(n, heads[i])), None)
+        if name and name != now:
+            close()
+            now, start, body, seen[0] = name, i, [], 0
+        if not now: continue  # the pages before the first ballad
+        for par in paragraphs:
+            lines = [l for l in par if l and not JUNK.match(t := ' '.join(w for w, _ in l)) and KN.search(t)]
+            if not lines or len(lines) == 1 and (k := key(' '.join(w for w, _ in lines[0]))) and (like(k, now) or like(k, key(title))): continue
+            seen[0] += len(lines)
+            if (text := verse(lines)): body.append(text)
+    close()
+    return found
+
 def book(identifier, ocr=False):
     item = json.loads(fetch(f'https://archive.org/metadata/{identifier}') or b'{}')
     meta = item.get('metadata', {})
@@ -127,7 +177,9 @@ def cited():
 def write(identifier, decision, folder, ocr):
     meta, pages, numbers = book(identifier, ocr)
     if pages is None: return f'{identifier}: the Archive has no OCR for it' + ('' if ocr else '; it waits for a run with Tesseract')
-    found, seen = songs(pages)
+    whole = decision.split()[1:2] == ['whole']
+    if whole: decision = decision.replace(' whole', '', 1)
+    found, seen = (ballads(pages, one(meta.get('title')) or identifier), len(pages)) if whole else songs(pages)
     if not found: return f'{identifier}: none of {seen} blocks read as a song'
     ids, names = cited()
     title = one(meta.get('title')) or identifier
@@ -188,6 +240,16 @@ def check():
     assert GLOSS.search('ಕೆಂದಾವು - ಕೆಂಪು ಬಣ್ಣದ ಹಸು') and not GLOSS.search('ಗಾಳಿ ನಾನಲ್ಲ ಪೀಡೇಯು ನಾನಲ್ಲ')
     assert VERSE_NO.sub(end, 'ಹೋಗಿರುವಾರ ೭೮') == 'ಹೋಗಿರುವಾರ'
     assert MARK.sub('', VERSE_NO.sub(end, 'ಮುಂದೆ ನಿಂತಿರಲು ನುಡಿಸಿದ | ೩॥\nಹೆಗ್ಗಿ* ಬೆಡ್ನಾರಾ*')) == 'ಮುಂದೆ ನಿಂತಿರಲು ನುಡಿಸಿದ ॥\nಹೆಗ್ಗಿ ಬೆಡ್ನಾರಾ'
+    w = lambda t: [[(x, 90) for x in l.split()] for l in t.split('/')]
+    book = [[w('ಮುನ್ನುಡಿ ಬರೆದವರು ಹೇಳುವುದೇನೆಂದರೆ ಇದೊಂದು ಒಳ್ಳೆಯ ಪುಸ್ತಕ ಎಂದು ನಾವು ತಿಳಿದಿದ್ದೇವೆ.')],
+            [w('ಕೆರೆ ಹೊನ್ನಮ್ಮ'), w('ಹಿರಿಯವರು ಬೊಮ್ಮಣ್ಣ/ಕಿರಿಯವರು ನಿಂಗಣ್ಣ'), w('ಅವರು ಕೂತು ಮಾತಾಡುತಾರೆ')],
+            [w('ಕೆರೆ ಹೊನ್ನಮ್ಮ ಮತ್ತು ಇತರ ಲಾವಣಿಗಳು'), w('ನಾವು ಮದುವೆಯಾದವಲ್ಲ/ನಿನಗೆ ಮದುವೆಯೆಂಬ ಸಂತಸ'), w('೧೦')],
+            [w('ಕೆರೆ ಹೊನ್ನನ್ಮು ೧೧'), w('ಮದುವೆಯಾದರೆ ನಮ್ಮ ಜೊತೇಲಿ ಬರಬೇಕು')],
+            [w('ಬಾಣಾವತಿ ದೊರೆ'), w('ಬಾಣಾವತಿ ಪಟ್ಟಣದಲ್ಲಿ/ಒಬ್ಬ ದೊರೆ ಇದ್ದನು'), w('ಅವನಿಗೆ ಏಳು ಮಕ್ಕಳು'), w('ಏಳು ಮಕ್ಕಳು ಹಸುವ ಕಾದರು'), w('ಹಸುವ ಕಾದು ಮನೆಗೆ ಬಂದರು')],
+            [w('ಬಾಣಾವೆತಿ ದೊರೆ ೧೫'), w('ಹೀಗೆ ಮುಗಿಯಿತು ಕತೆಯು')]]
+    for page in book[1:]: page += [w('ಅವರು ಮುಂದಕೆ ಹೋದರು/ನಾವು ಹಿಂದಕೆ ಬಂದೆವು')] * 10
+    got = ballads(book, 'ಕೆರೆ ಹೂನ್ನಮ್ಮ ಮತ್ತು ಇತರ ಲಾವಣಿಗಳು')
+    assert [i for i, _ in got] == [1, 4] and got[0][1].count('\n\n') == 33 and 'ಮುನ್ನುಡಿ' not in got[0][1] and 'ಹೀಗೆ ಮುಗಿಯಿತು ಕತೆಯು' in got[1][1], got
     assert BAD.search('ಾಕ') and BAD.search('ಕಾೆ') and not BAD.search('ಕಾಕೆ ಹಿಂಡು')
 
 if __name__ == '__main__':
