@@ -8,7 +8,11 @@
     npm install && npm run build
     export SITE=janapada
     npm run add-vachanas -- data-sources/pilot-halligara.json data/janapada.sqlite3
+    npm run add-kinds -- data/janapada.sqlite3
     npm start
+
+## Kinds of song
+`kinds.json` lists the kinds of folk song, in groups, each with its Kannada and English name, a short description and the sources it rests on. `left_out` says what was not added and why. The Docker image loads it at each start; `npm run add-kinds -- DATABASE` does the same by hand. A kind that is already there keeps what it has and only gets the fields it lacks. The group goes in `time_period` and the English name in `ankitha_naama`, so a song file's `poet` must be a kind's Kannada name exactly as written in `kinds.json`.
 
 ## What goes in
 - The words of traditional songs, each with book, page and scan link. Who sang or collected it, and the district, when the source says.

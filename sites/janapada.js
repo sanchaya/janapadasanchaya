@@ -4,6 +4,7 @@
  * The Kannada wording has not yet been read through by a person.
  */
 import { html } from '../src/html.js';
+import kinds from '../data-sources/kinds.json' with { type: 'json' };
 
 export default {
   name: ['ಜನಪದ ಸಂಚಯ', 'Janapada Sanchaya'],
@@ -26,10 +27,13 @@ export default {
   },
   // Addresses that fit folk songs.
   paths: { '/vachanas': '/songs', '/vachanakaaras': '/kinds' },
+  /** The groups of kinds, in order: a kind's group is in time_period, its English name in ankitha_naama. */
+  kindGroups: kinds.groups.map((g) => g.name),
   // Longest first.
   words: [
-    ['ವಚನ ಸಾಹಿತ್ಯ', 'ಜನಪದ ಸಾಹಿತ್ಯ'], ['ವಚನ ಸಂಚಯ', 'ಜನಪದ ಸಂಚಯ'], ['ವಚನಕಾರರು', 'ಹಾಡಿನ ಬಗೆಗಳು'], ['ವಚನಕಾರರ', 'ಹಾಡಿನ ಬಗೆಗಳ'], ['ವಚನಕಾರ', 'ಹಾಡಿನ ಬಗೆ'],
+    ['ಅಂಕಿತನಾಮ', 'ಇಂಗ್ಲಿಷ್ ಹೆಸರು'], ['ವಚನ ಸಾಹಿತ್ಯ', 'ಜನಪದ ಸಾಹಿತ್ಯ'], ['ವಚನ ಸಂಚಯ', 'ಜನಪದ ಸಂಚಯ'], ['ವಚನಕಾರರು', 'ಹಾಡಿನ ಬಗೆಗಳು'], ['ವಚನಕಾರರ', 'ಹಾಡಿನ ಬಗೆಗಳ'], ['ವಚನಕಾರ', 'ಹಾಡಿನ ಬಗೆ'],
     ['ವಚನವನ್ನು', 'ಹಾಡನ್ನು'], ['ವಚನವೊಂದ', 'ಹಾಡೊಂದ'], ['ವಚನಕ್ಕೆ', 'ಹಾಡಿಗೆ'],['ವಚನಗಳ', 'ಹಾಡುಗಳ'], ['ವಚನವಿ', 'ಹಾಡಿ'], ['ವಚನದ', 'ಹಾಡಿನ'], ['ವಚನ', 'ಹಾಡು'],
+    ['who signed as', 'known in English as'], ['signed as', 'in English'], ['Signature name', 'English name'], ['signature name', 'English name'],
     ['Vachana Sanchaya', 'Janapada Sanchaya'], ['vachana literature', 'folk literature'], ['Vachanakaras', 'Kinds of song'], ['vachanakaras', 'kinds of song'], ['Vachanakara', 'Kind of song'], ['vachanakara', 'kind of song'],
     ['Vachanas', 'Songs'], ['vachanas', 'songs'], ['Vachana', 'Song'], ['vachana', 'song'],
   ],

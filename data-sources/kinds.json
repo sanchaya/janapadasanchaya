@@ -1,0 +1,85 @@
+{
+  "about": "The kinds of folk song on Janapada Sanchaya, in groups. A song's kind is the name in kinds[].name[0], written exactly. scripts/add-kinds.js loads this file; groups[].name[0] goes in vachanakaaras.time_period and kinds[].name[1] in ankitha_naama. 'check' says what a person still has to confirm.",
+  "sources": {
+    "vk-sangeeta": ["ಮೈಸೂರು ವಿಶ್ವವಿದ್ಯಾನಿಲಯ ವಿಶ್ವಕೋಶ, 'ಜನಪದ ಸಂಗೀತ'", "https://kn.wikisource.org/wiki/ಮೈಸೂರು_ವಿಶ್ವವಿದ್ಯಾನಿಲಯ_ವಿಶ್ವಕೋಶ/ಜನಪದ_ಸಂಗೀತ"],
+    "vk-jogula": ["ಮೈಸೂರು ವಿಶ್ವವಿದ್ಯಾನಿಲಯ ವಿಶ್ವಕೋಶ, 'ಜೋಗುಳ'", "https://kn.wikisource.org/wiki/ಮೈಸೂರು_ವಿಶ್ವವಿದ್ಯಾನಿಲಯ_ವಿಶ್ವಕೋಶ/ಜೋಗುಳ"],
+    "cck-epics": ["Centre of Excellence for Studies in Classical Kannada, 'Oral Epics of Kannada'", "https://shastriyakannada.org/database/english/literature/ORAL%20EPICS%20OF%20KANNADA.htm"],
+    "murthy-2014": ["Veena Murthy Vijay, 'Folk Music in Karnataka', Journal of the Music Academy 85 (2014), pp. 99-108", "https://musicacademymadras.in/catalogue/files/jindex/Vol%2085_2014-99-108.pdf"],
+    "bharathi-2020": ["R. K. Bharathi, M. N. Mamatha, A. Geeta Kiran, 'Folk Music: An integral part of everyday life in Southern Karnataka', Bulletin of the Transilvania University of Braşov, Series VIII (2020)", "https://webbut.unitbv.ro/index.php/Series_VIII/article/view/544"],
+    "kw-gigi": ["ಕನ್ನಡ ವಿಕಿಪೀಡಿಯ, 'ಗೀಗೀ ಪದ'", "https://kn.wikipedia.org/wiki/ಗೀಗೀ_ಪದ"],
+    "en-jaanapada": ["English Wikipedia, 'Jaanapada'", "https://en.wikipedia.org/wiki/Jaanapada"],
+    "en-manteswami": ["English Wikipedia, 'Manteswami Kavya'", "https://en.wikipedia.org/wiki/Manteswami_Kavya"],
+    "en-folk-arts": ["English Wikipedia, 'Folk arts of Karnataka'", "https://en.wikipedia.org/wiki/Dances_of_Karnataka"],
+    "webindia-ballads": ["webindia123, 'Ballad Singers of Karnataka'", "https://www.webindia123.com/karnataka/ART/music4.htm"],
+    "dh-beeso": ["Deccan Herald, 'Stories of life in songs of labour: beeso haada'", "https://www.deccanherald.com/features/music/stories-of-life-in-songs-of-labour-beeso-haada-3486501"],
+    "dh-jokumara": ["Deccan Herald, 'Celebrating the deity of rain and abundance'", "https://www.deccanherald.com/spectrum/celebrating-deity-rain-and-696507.html"],
+    "dh-rain": ["Deccan Herald, 'Summoning rain god'", "https://www.deccanherald.com/india/karnataka/summoning-rain-god-718796.html"],
+    "oneindia-lali": ["ದಟ್ಸ್ ಕನ್ನಡ (ಒನ್ಇಂಡಿಯ), 'ಲಾಲಿ ಲಾಲಿ ಲಾಲಿ ಜೋ', 2006", "https://kannada.oneindia.com/column/triveni/2006/080306lullaby.html"]
+  },
+  "groups": [
+    { "name": ["ದುಡಿಮೆಯ ಹಾಡುಗಳು", "Work songs"], "sources": ["en-jaanapada"], "kinds": [
+      { "name": ["ಬೀಸುವ ಪದ", "Grinding songs"], "about": ["ಬೀಸುಕಲ್ಲಿನಲ್ಲಿ ಹಿಟ್ಟು ಬೀಸುವಾಗ ಹೆಂಗಸರು ಕಲ್ಲಿನ ತಿರುಗುವಿಕೆಯ ಲಯಕ್ಕೆ ಹಾಡುವ ಹಾಡುಗಳು.", "Sung by women at the grinding stone, in time with its turning."], "sources": ["vk-sangeeta", "dh-beeso"] },
+      { "name": ["ಕುಟ್ಟುವ ಪದ", "Pounding songs"], "about": ["ಒನಕೆಯಿಂದ ಧಾನ್ಯ ಕುಟ್ಟುವಾಗ ಹಾಡುವ ಹಾಡುಗಳು; ಏಟುಗಳು ಹತ್ತಿರ ಹತ್ತಿರ ಬೀಳುವುದರಿಂದ ಲಯ ಬಿರುಸು.", "Sung while pounding grain, to a quicker beat than grinding songs."], "sources": ["dh-beeso"] },
+      { "name": ["ಬೇಸಾಯದ ಹಾಡು", "Farming songs"], "about": ["ಹೊಲದ ಕೆಲಸದ ನಡುವೆ ರೈತರು ಹಾಡುವ, ಒಳ್ಳೆಯ ಬೆಳೆಗಾಗಿ ಮೊರೆಯಿಡುವ ಹಾಡುಗಳು.", "Farmers' songs from the field, with prayers for a good crop."], "sources": ["bharathi-2020", "en-jaanapada"], "check": "The sources speak of farming songs in general. Narrower kinds (ನಾಟಿ, ಕಳೆ, ಹಂತಿ ಪದ) were not found in a source read for this list." },
+      { "name": ["ಬಂಡಿ ಹಾಡು", "Cart songs"], "about": ["ಎತ್ತಿನ ಬಂಡಿಯ ಪಯಣದ ಹಾಡುಗಳು.", "Songs of journeys by bullock cart."], "sources": ["vk-sangeeta"], "check": "The encyclopaedia names ಬಂಡಿ ಹಾಡು without describing it; the description is a reading of the name." }
+    ] },
+    { "name": ["ಮನೆ ಮತ್ತು ಸಂಸ್ಕಾರದ ಹಾಡುಗಳು", "Songs of home and life's rites"], "sources": ["en-jaanapada", "oneindia-lali"], "kinds": [
+      { "name": ["ಜೋಗುಳ", "Lullabies"], "about": ["ಲಾಲಿ ಪದಗಳು: ಮಗುವನ್ನು ತೊಟ್ಟಿಲಲ್ಲೋ ಜೋಳಿಗೆಯಲ್ಲೋ ತೂಗುವಾಗ ತಾಯಿ ಹಾಡುವ ಹಾಡುಗಳು.", "Lali songs, sung by a mother rocking her child in a cradle or a cloth sling."], "sources": ["vk-jogula", "murthy-2014"] },
+      { "name": ["ಸೋಬಾನೆ", "Sobane"], "about": ["ಮದುವೆ, ಉತ್ಸವ ಮೊದಲಾದ ಶುಭ ಸಂದರ್ಭಗಳಲ್ಲಿ ಹೆಂಗಸರು ಹಾಡುವ ಮಂಗಳದ ಹಾಡುಗಳು: ನವದಂಪತಿಗೆ ಹರಕೆ, ದೇವರಿಗೆ ಮೊರೆ.", "Auspicious songs of women at weddings and festivals, blessing the couple and praying to the deity."], "sources": ["murthy-2014"], "check": "Sobane and wedding songs overlap: some collections use ಸೋಬಾನೆ for all wedding songs." },
+      { "name": ["ಮದುವೆಯ ಹಾಡು", "Wedding songs"], "about": ["ಮದುವೆಯ ಶಾಸ್ತ್ರಗಳ ಹಾಡುಗಳು; ಎರಡು ಕಡೆಯವರ ನಡುವೆ ಸವಾಲು ಜವಾಬು, ಬೀಗರನ್ನು ರೇಗಿಸುವ ಹಾಡುಗಳೂ ಸೇರಿ.", "Songs of the wedding rites, including teasing exchanges between the two families."], "sources": ["murthy-2014", "bharathi-2020", "oneindia-lali"] },
+      { "name": ["ನಾಮಕರಣದ ಹಾಡು", "Naming songs"], "about": ["ಮಗುವಿಗೆ ಹೆಸರಿಡುವ ಶಾಸ್ತ್ರದಲ್ಲಿ ಹಾಡುವ ಹಾಡುಗಳು.", "Sung when a baby is named."], "sources": ["murthy-2014"] },
+      { "name": ["ಸಂಪ್ರದಾಯದ ಹಾಡು", "Customary songs"], "about": ["ಮುಂಜಿ, ಬಳೆ ತೊಡಿಸುವುದು, ಅರಿಶಿನ ಕುಂಕುಮ ಮೊದಲಾದ ಮನೆಯ ಶಾಸ್ತ್ರಗಳಲ್ಲಿ ಹಾಡುವ ಹಾಡುಗಳು.", "Songs for household rites such as the thread ceremony, the bangle ceremony and haldi-kumkum."], "sources": ["oneindia-lali"] },
+      { "name": ["ಗರತಿ ಹಾಡು", "Songs of the married woman"], "about": ["ಗರತಿಯ ಬದುಕು, ತವರು, ಗಂಡನ ಮನೆಯ ಸುಖದುಃಖಗಳನ್ನು ಹೇಳುವ ಹಾಡುಗಳು.", "Songs of a married woman's life, her mother's home and her husband's."], "sources": ["vk-sangeeta"], "check": "The encyclopaedia names ಗರತಿಹಾಡು without describing it. Many ಗರತಿ songs are also grinding songs, so one song may fit both kinds." }
+    ] },
+    { "name": ["ಹಬ್ಬ ಮತ್ತು ಆಚರಣೆಯ ಹಾಡುಗಳು", "Festival and ritual songs"], "sources": ["en-jaanapada", "murthy-2014"], "kinds": [
+      { "name": ["ಜೋಕುಮಾರನ ಹಾಡು", "Jokumara songs"], "about": ["ಭಾದ್ರಪದದಲ್ಲಿ ಜೋಕುಮಾರನ ಮಣ್ಣಿನ ಮೂರ್ತಿಯನ್ನು ಬುಟ್ಟಿಯಲ್ಲಿ ಹೊತ್ತು ಮನೆಮನೆಗೆ ಹೋಗುವ ಹೆಂಗಸರು ಹಾಡುವ, ಮಳೆ ಮತ್ತು ಸಮೃದ್ಧಿಯ ಹಾಡುಗಳು; ಉತ್ತರ ಕರ್ನಾಟಕ.", "North Karnataka songs of rain and plenty, sung by women carrying a clay Jokumara from house to house in Bhadrapada."], "sources": ["dh-jokumara"] },
+      { "name": ["ಮಳೆಯ ಹಾಡು", "Rain songs"], "about": ["ಮಳೆಗಾಗಿ ಮೊರೆಯಿಡುವ ಹಾಡುಗಳು; ಕೆಲವೆಡೆ ಇರುಳಿಡೀ ಜಾಗರಣೆಯಲ್ಲಿ ಹಾಡುತ್ತಾರೆ.", "Songs calling for rain, in some villages sung through an all-night vigil."], "sources": ["dh-rain", "bharathi-2020", "murthy-2014"] },
+      { "name": ["ಸುಗ್ಗಿ ಹಾಡು", "Harvest songs"], "about": ["ಸುಗ್ಗಿಯ ಸಂಭ್ರಮದಲ್ಲಿ, ಸುಗ್ಗಿ ಕುಣಿತದೊಂದಿಗೆ ಹಾಡುವ ಹಾಡುಗಳು.", "Songs of the harvest festival, sung with the suggi dance."], "sources": ["murthy-2014", "en-folk-arts"], "check": "Could also sit with work songs; the sources put it with festivals and dances." }
+    ] },
+    { "name": ["ದೇವರ ಹಾಡುಗಳು", "Devotional songs"], "sources": ["murthy-2014"], "kinds": [
+      { "name": ["ದೇವರ ಹಾಡು", "Songs to the deity"], "about": ["ದೇವರ ಪೂಜೆ, ಉತ್ಸವ, ಮೆರವಣಿಗೆಗಳಲ್ಲಿ ಹಾಡುವ ಹಾಡುಗಳು.", "Sung at worship, temple festivals and processions of the deity."], "sources": ["murthy-2014", "bharathi-2020"] },
+      { "name": ["ಭಜನೆಯ ಹಾಡು", "Bhajane songs"], "about": ["ಭಜನೆ ಮೇಳಗಳು ಒಟ್ಟಾಗಿ ಹಾಡುವ ಭಕ್ತಿಯ ಹಾಡುಗಳು.", "Devotional songs sung together by bhajane groups."], "sources": ["murthy-2014"], "check": "Many bhajans have known composers; only songs with no known composer belong on this site." },
+      { "name": ["ಎಲ್ಲಮ್ಮನ ಪದ", "Yellamma songs"], "about": ["ಚೌಡಿಕೆ, ಶ್ರುತಿ ಬಾರಿಸುತ್ತ ಎಲ್ಲಮ್ಮನನ್ನು ಹೊಗಳಿ ಹಾಡುವ ಚೌಡಿಕೆ ಪದಗಳು; ಜೋಗತಿಯರ ಪರಂಪರೆ.", "Chaudike songs in praise of Yellamma, sung to the chaudike and shruti in the jogati tradition."], "sources": ["vk-sangeeta", "murthy-2014", "dh-beeso"] },
+      { "name": ["ಕೊಂತ್ಯಮ್ಮನ ಪದ", "Kontyamma songs"], "about": ["ಕೊಂತಿ (ಕೊಂತ್ಯಮ್ಮ) ಪೂಜೆಯಲ್ಲಿ ಹೆಂಗಸರು ಹಾಡುವ ಹಾಡುಗಳು.", "Women's songs for the worship of Konti (Kontyamma)."], "sources": ["vk-sangeeta", "murthy-2014"], "check": "The encyclopaedia names ಕೊಂತ್ಯಮ್ಮನ ಪದಗಳು and the 2014 article names Kunti puje songs; that they are the same is a reading." }
+    ] },
+    { "name": ["ಆಟ ಮತ್ತು ಕುಣಿತದ ಹಾಡುಗಳು", "Songs of play and dance"], "sources": ["vk-sangeeta"], "kinds": [
+      { "name": ["ಕೋಲಾಟದ ಪದ", "Kolata songs"], "about": ["ಕೋಲು ಹೊಡೆಯುತ್ತ ಗುಂಪಾಗಿ ಕುಣಿಯುವಾಗ ಹಾಡುವ ಹಾಡುಗಳು.", "Sung by groups dancing and striking sticks in the kolata."], "sources": ["vk-sangeeta", "murthy-2014"] },
+      { "name": ["ಡೊಳ್ಳಿನ ಪದ", "Dollu songs"], "about": ["ಡೊಳ್ಳು ಕುಣಿತದೊಂದಿಗೆ ಹಾಡುವ ಹಾಡುಗಳು.", "Songs that go with the dollu drum dance."], "sources": ["en-folk-arts", "murthy-2014"] }
+    ] },
+    { "name": ["ಲಾವಣಿ ಮತ್ತು ಮೇಳದ ಹಾಡುಗಳು", "Ballads and troupe songs"], "sources": ["webindia-ballads"], "kinds": [
+      { "name": ["ಲಾವಣಿ", "Lavani ballads"], "about": ["ವೀರರ, ಚರಿತ್ರೆಯ, ಪ್ರೇಮದ, ಸಾಮಾಜಿಕ ಕತೆಗಳನ್ನು ಹಾಡಿ ಹೇಳುವ ಕಥನಗೀತೆಗಳು; ಹಳೆ ಮೈಸೂರು ಮತ್ತು ಉತ್ತರ ಕರ್ನಾಟಕದಲ್ಲಿ.", "Narrative songs of heroes, history, love and society, from Old Mysore and North Karnataka."], "sources": ["vk-sangeeta", "webindia-ballads", "murthy-2014"] },
+      { "name": ["ಗೀಗೀ ಪದ", "Gigi songs"], "about": ["ದಪ್ಪು ಬಾರಿಸುವ ಮುಖ್ಯ ಹಾಡುಗಾರರೊಂದಿಗೆ ತುಂತುಣಿ, ತಾಳದ ಹಿಮ್ಮೇಳದವರು ಜಾತ್ರೆ ಉತ್ಸವಗಳಲ್ಲಿ ಹಾಡುವ ಮೇಳದ ಹಾಡುಗಳು; ಉತ್ತರ ಕರ್ನಾಟಕ.", "North Karnataka troupe songs for fairs and festivals: a lead singer on the dappu, with tuntuni and cymbals."], "sources": ["kw-gigi", "vk-sangeeta", "webindia-ballads"] },
+      { "name": ["ಸವಾಲ್ ಜವಾಬ್", "Question-and-answer songs"], "about": ["ಕಲಗಿ ಮತ್ತು ತುರಾಯಿ ಎಂಬ ಎರಡು ಮೇಳಗಳು ಪ್ರಶ್ನೆ ಉತ್ತರ ರೂಪದಲ್ಲಿ ಎದುರುಬದುರಾಗಿ ಹಾಡುವ ಹಾಡುಗಳು (ಹರದೇಶಿ ನಾಗೇಶಿ).", "Two troupes, Kalagi and Turayi, singing against each other in question and answer (hardeshi-nageshi)."], "sources": ["webindia-ballads"] }
+    ] },
+    { "name": ["ಜನಪದ ಮಹಾಕಾವ್ಯಗಳು", "Oral epics"], "sources": ["cck-epics"], "kinds": [
+      { "name": ["ಮಂಟೇಸ್ವಾಮಿ ಕಾವ್ಯ", "Manteswamy epic"], "about": ["ಮಂಟೇಸ್ವಾಮಿಯ ಬದುಕನ್ನು ಹಾಡುವ ಮಹಾಕಾವ್ಯ; ದಕ್ಷಿಣ ಕರ್ನಾಟಕದ ನೀಲಗಾರರು ಹಾಡುತ್ತಾರೆ.", "The life of Manteswamy, sung by the Neelagaras of southern Karnataka."], "sources": ["cck-epics", "en-manteswami", "murthy-2014"] },
+      { "name": ["ಮಲೆಮಹದೇಶ್ವರ ಕಾವ್ಯ", "Male Madeshwara epic"], "about": ["ಮಲೆಮಹದೇಶ್ವರನ ಕತೆಗಳನ್ನು ಕಂಸಾಳೆ ಹಾಡುಗಾರರು ಇರುಳಿಡೀ ಹಾಡುವ ಮಹಾಕಾವ್ಯ.", "Stories of Male Madeshwara, sung through the night by kamsale singers."], "sources": ["cck-epics", "murthy-2014", "en-folk-arts"] },
+      { "name": ["ಜುಂಜಪ್ಪನ ಕಾವ್ಯ", "Junjappa epic"], "about": ["ಜುಂಜಪ್ಪನ ಕತೆಯನ್ನು ಹಾಡುವ ಜನಪದ ಮಹಾಕಾವ್ಯ.", "An oral epic on Junjappa."], "sources": ["cck-epics"] },
+      { "name": ["ಕುಮಾರರಾಮನ ಕಾವ್ಯ", "Kumararama epic"], "about": ["ಕುಮಾರರಾಮನ ಕತೆಯನ್ನು ಹಾಡುವ ಜನಪದ ಮಹಾಕಾವ್ಯ.", "An oral epic on Kumararama."], "sources": ["cck-epics"] },
+      { "name": ["ಕೃಷ್ಣಗೊಲ್ಲರ ಕಾವ್ಯ", "Krishnagolla epic"], "about": ["ಕೃಷ್ಣಗೊಲ್ಲರ ಜನಪದ ಮಹಾಕಾವ್ಯ.", "The oral epic of the Krishnagollas."], "sources": ["cck-epics"] },
+      { "name": ["ಮಾಳಿಂಗರಾಯನ ಕಾವ್ಯ", "Malingaraya epic"], "about": ["ಮಾಳಿಂಗರಾಯನ ಕತೆಯನ್ನು ಹಾಡುವ ಜನಪದ ಮಹಾಕಾವ್ಯ.", "An oral epic on Malingaraya."], "sources": ["cck-epics"] },
+      { "name": ["ಮ್ಯಾಸಬೇಡರ ಕಥನಗಳು", "Myasa Beda narratives"], "about": ["ಮ್ಯಾಸಬೇಡರ ಕಥನ ಕಾವ್ಯಗಳು.", "The sung narratives of the Myasa Bedas."], "sources": ["cck-epics"] },
+      { "name": ["ಗೊಂಡರ ರಾಮಾಯಣ", "Gonda Ramayana"], "about": ["ಗೊಂಡರು ಹಾಡುವ ರಾಮಾಯಣ.", "The Ramayana as the Gondas sing it."], "sources": ["cck-epics"] },
+      { "name": ["ಹಾಲುಮತ ಮಹಾಕಾವ್ಯ", "Halumata epic"], "about": ["ಹಾಲುಮತದವರ ಜನಪದ ಮಹಾಕಾವ್ಯ.", "The oral epic of the Halumata community."], "sources": ["cck-epics"] },
+      { "name": ["ಎಲ್ಲಮ್ಮನ ಕಥನ ಕಾವ್ಯ", "Yellamma narrative epic"], "about": ["ಎಲ್ಲಮ್ಮನ ಕತೆಯನ್ನು ಹಾಡುವ ಕಥನ ಕಾವ್ಯ.", "The sung story of Yellamma."], "sources": ["cck-epics"], "check": "Separate from ಎಲ್ಲಮ್ಮನ ಪದ, the shorter devotional songs." },
+      { "name": ["ಮೈಲಾರಲಿಂಗನ ಕಾವ್ಯ", "Mailaralinga epic"], "about": ["ಮೈಲಾರಲಿಂಗನ ಕತೆಯನ್ನು ಹಾಡುವ ಜನಪದ ಮಹಾಕಾವ್ಯ; ಉತ್ತರ ಕರ್ನಾಟಕ.", "An oral epic on Mailaralinga, from North Karnataka."], "sources": ["cck-epics", "murthy-2014"] },
+      { "name": ["ಜನಪದ ಮಹಾಭಾರತ", "Folk Mahabharata"], "about": ["ಜನಪದರು ಹಾಡುವ ಮಹಾಭಾರತ.", "The Mahabharata as folk singers sing it."], "sources": ["cck-epics"] },
+      { "name": ["ಅರ್ಜುನ ಜೋಗಿ ಕಾವ್ಯ", "Arjuna Jogi epic"], "about": ["ಅರ್ಜುನ ಜೋಗಿಯ ಜನಪದ ಕಾವ್ಯ.", "The oral epic of Arjuna Jogi."], "sources": ["cck-epics"] },
+      { "name": ["ಬಿಳಿಗಿರಿರಂಗನ ಕಾವ್ಯ", "Biligiri Ranga epic"], "about": ["ಸೋಲಿಗರು ಹಾಡುವ ಬಿಳಿಗಿರಿರಂಗನ ಕಾವ್ಯ.", "The epic of Biligiri Ranga as the Soligas sing it."], "sources": ["cck-epics"] },
+      { "name": ["ಚಾಮುಂಡಿ ಕಥೆ", "Chamundi story"], "about": ["ದಸರೆಯ ಮೆರವಣಿಗೆಗೆ ಮುನ್ನ ಹಾಡುವ ಚಾಮುಂಡಿಯ ಕತೆ; ಮೈಸೂರು.", "The story of Chamundi, sung before the Mysuru Dasara procession."], "sources": ["murthy-2014"] }
+    ] },
+    { "name": ["ಬುಡಕಟ್ಟುಗಳ ಹಾಡುಗಳು", "Tribal songs"], "sources": ["vk-sangeeta", "murthy-2014"], "kinds": [
+      { "name": ["ಸೋಲಿಗರ ಹಾಡು", "Soliga songs"], "about": ["ಬಿಳಿಗಿರಿರಂಗನ ಬೆಟ್ಟದ ಸೋಲಿಗರ ಹಾಡುಗಳು; ಪ್ರಕೃತಿಯ ವರ್ಣನೆ ಸಮೃದ್ಧ.", "Songs of the Soligas of the Biligiri Rangana hills, rich in pictures of nature."], "sources": ["vk-sangeeta", "murthy-2014"] },
+      { "name": ["ಬೆಟ್ಟಕುರುಬರ ಹಾಡು", "Betta Kuruba songs"], "about": ["ನಾಗರಹೊಳೆಯ ಬೆಟ್ಟಕುರುಬರ ಹಾಡುಗಳು.", "Songs of the Betta Kurubas of Nagarahole."], "sources": ["vk-sangeeta"] },
+      { "name": ["ಹಾಲಕ್ಕಿ ಒಕ್ಕಲಿಗರ ಹಾಡು", "Halakki Vokkaliga songs"], "about": ["ಕರಾವಳಿಯ ಹಾಲಕ್ಕಿ ಒಕ್ಕಲಿಗರ ಹಾಡುಗಳು.", "Songs of the Halakki Vokkaligas of the coast."], "sources": ["murthy-2014"] },
+      { "name": ["ಸಿದ್ದಿಯರ ಹಾಡು", "Siddi songs"], "about": ["ಕರಾವಳಿ ಮತ್ತು ಮಲೆನಾಡಿನ ಸಿದ್ದಿಯರ ಹಾಡುಗಳು.", "Songs of the Siddis."], "sources": ["murthy-2014"], "check": "Siddi songs are not all in Kannada; only Kannada ones belong here. 'Coast and Malnad' is not from the source." }
+    ] }
+  ],
+  "left_out": [
+    "ಕೊಡವರ ಹಾಡು (vk-sangeeta): in Kodava, not Kannada.",
+    "ಲಂಬಾಣಿ ಹಾಡು, ಕುಣಬಿಯರ ಹಾಡು (murthy-2014): sung in their own languages.",
+    "ಸಿರಿ ಪಾಡ್ದನ (cck-epics): Tulu.",
+    "ತತ್ವಪದ (murthy-2014): most have known poets, such as Shishunala Sharifa.",
+    "ಹಂತಿ ಪದ, ನಾಟಿ ಹಾಡು, ಆರತಿ ಹಾಡು, ಸಾವಿನ ಹಾಡು and ಮೊಹರಂ ಪದ: widely known, but no source read for this list describes them. Add each with its source."
+  ]
+}

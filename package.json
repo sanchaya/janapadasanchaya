@@ -15,6 +15,7 @@
     "suggestions": "node --disable-warning=ExperimentalWarning scripts/suggestions.js",
     "review-link": "node --disable-warning=ExperimentalWarning scripts/review-link.js",
     "add-vachanas": "node --disable-warning=ExperimentalWarning scripts/add-vachanas.js",
+    "add-kinds": "node --disable-warning=ExperimentalWarning scripts/add-kinds.js",
     "repair-titles": "node --disable-warning=ExperimentalWarning scripts/repair-titles.js",
     "import-books": "node --disable-warning=ExperimentalWarning scripts/import-books.js",
     "import-glossary": "node --disable-warning=ExperimentalWarning scripts/import-glossary.js",

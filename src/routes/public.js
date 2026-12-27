@@ -335,7 +335,12 @@ export default async function publicRoutes(app, site) {
     const { c, query } = req;
     const q = squish(query.vachanakaara_name ?? query.q).slice(0, 80);
     const letter = String(query.start_letter ?? '').slice(0, 2);
-    const sort = ['count', 'period'].includes(query.sort) ? query.sort : 'name';
+    const { kindGroups } = site.literature;
+    const sort = ['name', 'count', 'period'].includes(query.sort) ? query.sort : kindGroups ? 'period' : 'name';
+    // On a site with kindGroups, "period" is the group of the kind, in the order of the site's list.
+    const at = (p) => kindGroups.findIndex(([kn]) => kn === p.time_period?.trim());
+    const era = (p) => (kindGroups ? (at(p) + 1 || 99) : p.century ?? 99);
+    const eraName = (p) => (kindGroups ? (kindGroups[at(p)] ? c.t(...kindGroups[at(p)]) : c.t('ಗುಂಪು ದಾಖಲಾಗಿಲ್ಲ', 'No group')) : p.century ? c.t(`${c.n(p.century)}ನೇ ಶತಮಾನ`, `${p.century}th century`) : c.t('ಕಾಲ ದಾಖಲಾಗಿಲ್ಲ', 'No recorded date'));
     let poets = [...site.corpus.poets.values()].map((p) => ({ ...p, name: p.name ?? '' }));
     if (q) {
       const key = wordKey(q);
@@ -343,15 +348,15 @@ export default async function publicRoutes(app, site) {
       poets = poets.filter((p) => wordKey(p.name).includes(key) || wordKey(p.ankitha_naama).includes(key) || (!isKannada(q) && (fold(p.name).includes(soft) || fold(p.ankitha_naama ?? '').includes(soft))));
     }
     if (letter) poets = poets.filter((p) => p.name.trim().startsWith(letter));
-    poets.sort((a, b) => (sort === 'count' ? b.docs - a.docs : sort === 'period' ? (a.century ?? 99) - (b.century ?? 99) : 0) || (a.name < b.name ? -1 : 1));
+    poets.sort((a, b) => (sort === 'count' ? b.docs - a.docs : sort === 'period' ? era(a) - era(b) : 0) || (a.name < b.name ? -1 : 1));
     const groups = new Map();
     for (const p of poets) {
-      const g = sort === 'count' || q ? '' : sort === 'period' ? (p.century ? c.t(`${c.n(p.century)}ನೇ ಶತಮಾನ`, `${p.century}th century`) : c.t('ಕಾಲ ದಾಖಲಾಗಿಲ್ಲ', 'No recorded date')) : [...p.name.trim()][0] ?? '';
+      const g = sort === 'count' || q ? '' : sort === 'period' ? eraName(p) : [...p.name.trim()][0] ?? '';
       groups.set(g, [...(groups.get(g) ?? []), p]);
     }
     return reply.page(layout(c, { title: c.t('ವಚನಕಾರರು', 'Vachanakaras'), description: c.t('ಎಲ್ಲ ವಚನಕಾರರ ಪಟ್ಟಿ: ಅಂಕಿತನಾಮ, ಕಾಲ ಮತ್ತು ವಚನಗಳು.', 'All vachanakaras with their signature names, dates and vachanas.'), active: '/vachanakaaras', wide: true, body: html`<h1>${c.t('ವಚನಕಾರರು', 'Vachanakaras')}</h1>
       <form class="searchform">${searchField(c, { name: 'q', value: q, label: c.t('ಹೆಸರು ಅಥವಾ ಅಂಕಿತನಾಮ', 'Name or signature name'), suggest: false })}
-      <div class="filters">${select('sort', c.t('ಜೋಡಣೆ', 'Sort'), [['name', c.t('ಹೆಸರು', 'Name')], ['count', c.t('ವಚನಗಳ ಸಂಖ್ಯೆ', 'Number of vachanas')], ['period', c.t('ಕಾಲ', 'Period')]], sort, true)}
+      <div class="filters">${select('sort', c.t('ಜೋಡಣೆ', 'Sort'), [['name', c.t('ಹೆಸರು', 'Name')], ['count', c.t('ವಚನಗಳ ಸಂಖ್ಯೆ', 'Number of vachanas')], ['period', kindGroups ? c.t('ಗುಂಪು', 'Group') : c.t('ಕಾಲ', 'Period')]], sort, true)}
       ${select('start_letter', c.t('ಹೆಸರಿನ ಮೊದಲ ಅಕ್ಷರ', 'Name begins with'), [['', c.t('ಯಾವುದಾದರೂ', 'Any letter')], ...[...poetLetters().keys()].sort().map((l) => [l, l])], letter, true)}</div></form>
       ${poets.length ? indexed(c, c.t('ಹೆಸರಿನ ಮೊದಲ ಅಕ್ಷರ', 'Name begins with'), letters(c, letter, (l) => c.with({ start_letter: l === letter ? null : l, q: null }), poetLetters()), c.t(`${c.n(poets.length)} ವಚನಕಾರರು`, `${c.n(poets.length)} vachanakaras`),
         html`<div class="poets-list">${[...groups].map(([g, list]) => html`<section>${g ? html`<h2 class="group-title">${g}</h2>` : ''}<ul class="group group-two">${list.map((p) => html`<li><a href="${c.href(vachanakaaraPath(p))}"><span lang="kn">${p.name}${p.ankitha_naama ? html`<small>${p.ankitha_naama}</small>` : ''}</span><span class="quiet">${c.n(p.docs)}</span>${icon('chevron')}</a></li>`)}</ul></section>`)}</div>`) : empty(c.t('ಯಾರೂ ಸಿಗಲಿಲ್ಲ', 'No one matches'), c.t('ಹೆಸರಿನ ಒಂದು ಭಾಗ ಮಾತ್ರ ಬರೆದು ನೋಡಿ.', 'Try only part of the name.'))}` }));
@@ -378,9 +383,9 @@ export default async function publicRoutes(app, site) {
     const rows = await db.all(`${VACHANAS} > 0 AND ${mine} ORDER BY v.vachanaid, v.id LIMIT ${PER_PAGE} OFFSET ?`, ...args, (page - 1) * PER_PAGE);
     const voc = corpus.vocabulary(p.id);
     const theses = page > 1 || letter ? 0 : (await db.all('SELECT topics FROM theses')).filter((t) => String(t.topics ?? '').split(',').some((x) => x.trim() === p.name.trim())).length;
-    const facts = [['ಅಂಕಿತನಾಮ', 'Signature name', p.ankitha_naama], ['ಕಾಲ', 'Period', p.time_period], ['ಊರು', 'Birth place', p.birth_place], ['ತಂದೆ ತಾಯಿ', 'Parents', p.parents], ['ಸಂಗಾತಿ', 'Spouse', p.spouse], ['ಆಧಾರ ಗ್ರಂಥ', 'Source', p.book_name]].filter(([, , v]) => v?.trim());
+    const facts = [['ಅಂಕಿತನಾಮ', 'Signature name', p.ankitha_naama], [...(site.literature.kindGroups ? ['ಗುಂಪು', 'Group'] : ['ಕಾಲ', 'Period']), p.time_period], ['ಊರು', 'Birth place', p.birth_place], ['ತಂದೆ ತಾಯಿ', 'Parents', p.parents], ['ಸಂಗಾತಿ', 'Spouse', p.spouse], ['ಆಧಾರ ಗ್ರಂಥ', 'Source', p.book_name]].filter(([, , v]) => v?.trim());
     return reply.page(layout(c, { title: c.t(`${c.u(p.name)} (${c.u(latin(p.name))}) ವಚನಗಳು`, `${c.u(latin(p.name))} (${c.u(p.name)}) vachanas in Kannada`) + (page > 1 ? `, ${c.n(page)}` : ''),
-      description: shorten(c.t(`${c.u(p.name)} (${c.u(latin(p.name))}) ಅವರ ${c.n(all)} ವಚನಗಳು${p.ankitha_naama?.trim() ? `. ಅಂಕಿತನಾಮ: ${c.u(p.ankitha_naama.trim())}` : ''}. ${c.u(squish(p.information))}`, `Read and search ${c.n(all)} vachanas by the vachanakara ${c.u(latin(p.name))} (${c.u(p.name)})${p.ankitha_naama?.trim() ? `, who signed as ${c.u(latin(p.ankitha_naama.trim()))}` : ''}.${p.time_period?.trim() ? ` Period: ${c.u(p.time_period.trim())}.` : ''}`), 160), active: '/vachanakaaras', wide: true, noindex: Boolean(letter), canonical: vachanakaaraPath(p) + (page > 1 ? `?page=${page}` : ''),
+      description: shorten(c.t(`${c.u(p.name)} (${c.u(latin(p.name))}) ಅವರ ${c.n(all)} ವಚನಗಳು${p.ankitha_naama?.trim() ? `. ಅಂಕಿತನಾಮ: ${c.u(p.ankitha_naama.trim())}` : ''}. ${c.u(squish(p.information))}`, `Read and search ${c.n(all)} vachanas by the vachanakara ${c.u(latin(p.name))} (${c.u(p.name)})${p.ankitha_naama?.trim() ? `, who signed as ${c.u(latin(p.ankitha_naama.trim()))}` : ''}.${p.time_period?.trim() ? ` ${site.literature.kindGroups ? 'Group' : 'Period'}: ${c.u(p.time_period.trim())}.` : ''}`), 160), active: '/vachanakaaras', wide: true, noindex: Boolean(letter), canonical: vachanakaaraPath(p) + (page > 1 ? `?page=${page}` : ''),
       share: { t: c.en ? latin(p.name) : p.name, s: [c.en ? p.name : latin(p.name), p.ankitha_naama?.trim() && c.t(`ಅಂಕಿತನಾಮ: ${c.u(p.ankitha_naama.trim())}`, `signed as ${c.u(latin(p.ankitha_naama.trim()))}`)].filter(Boolean).join(', '), f: [[c.n(all), c.t('ವಚನಗಳು', 'Vachanas')], ...(voc.tokens ? [[c.n(voc.tokens), c.t('ಪದಗಳು', 'Words')], [c.n(voc.types), c.t('ಬೇರೆ ಬೇರೆ ಪದರೂಪಗಳು', 'Different word forms')]] : [])] },
       data: linked(c, [[c.t('ವಚನಕಾರರು', 'Vachanakaras'), '/vachanakaaras'], [c.en ? latin(p.name) : p.name, vachanakaaraPath(p)]], { ...person(p), description: p.information?.trim() || undefined, birthPlace: p.birth_place?.trim() || undefined }),
       body: html`<header class="reader-head with-share"><h1 lang="kn">${p.name}</h1><p>${latin(p.name)} ${roman(p.name)}</p>${shareButton(c)}${c.isAdmin ? html`<p><a class="button button-plain" href="${c.href(`/admin/vachanakaaras/${p.id}/edit`)}">${icon('edit')}${c.t('ತಿದ್ದು', 'Edit')}</a></p>` : ''}</header>
