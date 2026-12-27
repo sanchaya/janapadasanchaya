@@ -50,3 +50,14 @@ test('texts that were not added from a book say nothing about one', async () => 
   const page = (await s.ask((await s.ask('/vachanas/1')).headers.location)).body;
   assert.doesNotMatch(page, /ಆಕರ:|ಪರಿಶೀಲನೆ ಬಾಕಿ|undefined|\[object/);
 });
+test('a song from Kannada Wikisource needs no page and shows its licence', async () => {
+  const url = 'https://kn.wikisource.org/wiki/%E0%B2%9C%E0%B3%8B%E0%B2%97%E0%B3%81%E0%B2%B3';
+  const books = [{ book_name: 'ಕನ್ನಡ ವಿಕಿಸೋರ್ಸ್', book_volume: '“ಜೋಗುಳ”', publisher: 'ಕನ್ನಡ ವಿಕಿಸೋರ್ಸ್, CC BY-SA 3.0' }];
+  const song = { book: '“ಜೋಗುಳ”', number: 1, url, poet: 'ಹೊಸಬ', text: 'ಜೋ ಜೋ ಕಂದ\nಜೋ ಜೋ' };
+  await assert.rejects(addVachanas(s.db, { books, vachanas: [{ ...song, url: 'https://kn.wikipedia.org/wiki/x' }] }));
+  assert.deepEqual(await addVachanas(s.db, { books, vachanas: [song] }), { added: 1, moved: 0, skipped: 0 });
+  const id = await s.db.value("SELECT id FROM vachanas WHERE vachana LIKE 'ಜೋ ಜೋ%'");
+  const page = (await s.ask((await s.ask(`/vachanas/${id}`)).headers.location)).body;
+  assert.match(page, new RegExp(`<a [^>]*href="${url}">ಕನ್ನಡ ವಿಕಿಸೋರ್ಸ್, “ಜೋಗುಳ”, [^<]+</a></span>, <a [^>]*href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a>`));
+  assert.doesNotMatch(page, /ಪುಟ (null|undefined)/);
+});

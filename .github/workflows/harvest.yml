@@ -30,6 +30,8 @@ jobs:
         run: sudo apt-get update -q && sudo apt-get install -yq tesseract-ocr tesseract-ocr-kan poppler-utils
       - name: Take out the songs of the books marked import
         run: python3 -I scripts/import-archive.py --ocr 2 "$FILE" data-sources/songs | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Take out the songs of the Kannada Wikisource pages marked import
+        run: python3 -I scripts/import-wikisource.py "$FILE" data-sources/songs | tee -a "$GITHUB_STEP_SUMMARY"
       # The decision column that people fill in is kept from run to run.
       - name: Commit what is new
         run: |

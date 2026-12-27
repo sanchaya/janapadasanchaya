@@ -95,8 +95,14 @@ export const shareUses = (c, uses, docs, poets) => [[c.n(uses), c.t('ಬಳಕ�
 
 /** The printed book a vachana was added from, with its number and page there. Empty for the others. */
 export const sourceOf = (v, word = 'ವಚನ') => (v.source_book ? [v.source_book, v.source_volume !== v.source_book && v.source_volume, v.vachanaid && `${word} ${kannadaDigits(v.vachanaid)}`, v.source_page && `ಪುಟ ${kannadaDigits(v.source_page)}`].filter(Boolean).join(', ') : '');
+/** Text from Kannada Wikisource carries its CC BY-SA licence, whose version the book's publisher line names. */
+const licence = (v) => {
+  if (!/^https:\/\/kn\.wikisource\.org\//.test(v.source_url ?? '')) return '';
+  const n = /CC BY-SA (\d\.\d)/.exec(v.source_publisher ?? '')?.[1] ?? '4.0';
+  return html`, <a href="https://creativecommons.org/licenses/by-sa/${n}/" rel="license">CC BY-SA ${n}</a>`;
+};
 /** The same for a reader, as a link to the scanned page, saying so while no scholar has gone through the text. */
-export const sourceNote = (c, v) => (v.source_book ? html`<p class="quiet">${c.t('ಆಕರ', 'Source')}: <span lang="kn">${v.source_url ? html`<a href="${v.source_url}">${sourceOf(v, c.site.literature.textWord)}</a>` : sourceOf(v, c.site.literature.textWord)}</span>.${v.reviewed ? '' : c.t(' ಈ ಪುಟದ ಆಧಾರದಲ್ಲಿ ಸೇರಿಸಿದೆ. ವಿದ್ವಾಂಸರ ಪರಿಶೀಲನೆ ಬಾಕಿ ಇದೆ.', ' Placed here on the evidence of this page. Review by scholars is still to come.')}</p>` : '');
+export const sourceNote = (c, v) => (v.source_book ? html`<p class="quiet">${c.t('ಆಕರ', 'Source')}: <span lang="kn">${v.source_url ? html`<a href="${v.source_url}">${sourceOf(v, c.site.literature.textWord)}</a>` : sourceOf(v, c.site.literature.textWord)}</span>${licence(v)}.${v.reviewed ? '' : c.t(' ಈ ಪುಟದ ಆಧಾರದಲ್ಲಿ ಸೇರಿಸಿದೆ. ವಿದ್ವಾಂಸರ ಪರಿಶೀಲನೆ ಬಾಕಿ ಇದೆ.', ' Placed here on the evidence of this page. Review by scholars is still to come.')}</p>` : '');
 
 /** One vachana in a list, in full. */
 export const vachanaItem = (c, v, { at = [], length, count, query } = {}) => html`<li class="verse-item"><a class="verse-link" href="${c.href(vachanaPath(v))}${query ? `?${query}` : ''}"><p class="verse-text" lang="kn">${mark(verse(v.vachana), at, length)}</p></a>

@@ -24,10 +24,12 @@ export async function addVachanas(db, { books = [], people = [], vachanas = [] }
     FROM vachanas v JOIN vachanakaaras p ON p.id = v.vachanakaara_id ORDER BY filled`)).map((v) => [`${v.vachanakaara_id} ${v.book} ${v.vachanaid}`, v]));
   const done = { added: 0, moved: 0, skipped: 0 };
   for (const v of vachanas) {
-    if (!Number.isSafeInteger(v.number) || !v.page || !/^https:\/\/archive\.org\//.test(v.url) || !(v.move ? v.from : v.text?.trim())) throw new Error(`Vachana ${v.number} of ${v.book} is not complete. Nothing was changed.`);
+    // A Kannada Wikisource page has no page numbers; a scanned book has.
+    const wiki = /^https:\/\/kn\.wikisource\.org\/wiki\//.test(v.url);
+    if (!Number.isSafeInteger(v.number) || !(wiki || (v.page && /^https:\/\/archive\.org\//.test(v.url))) || !(v.move ? v.from : v.text?.trim())) throw new Error(`Vachana ${v.number} of ${v.book} is not complete. Nothing was changed.`);
     const book = only(bookIds, v.book, 'book');
     const poet = only(poetIds, v.poet, 'vachanakaara');
-    const source = { source_book_id: book, source_page: String(v.page), source_url: v.url };
+    const source = { source_book_id: book, source_page: v.page ? String(v.page) : null, source_url: v.url };
     const key = `${poet} ${book} ${v.number}`;
     const old = have.get(key);
     if (v.move) {
