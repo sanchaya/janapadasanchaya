@@ -13,6 +13,8 @@ CREATE TABLE IF NOT EXISTS vachanas (
   book_id INTEGER, section VARCHAR(255), position INTEGER,
   -- For a text added from a printed book: the book, the page as printed, and the address of the scanned page.
   source_book_id INTEGER, source_page VARCHAR(20), source_url TEXT,
+  -- The language or dialect when the source names one other than Kannada, such as ಕೊಡವ.
+  language VARCHAR(40),
   created_at DATETIME NOT NULL, updated_at DATETIME NOT NULL);
 CREATE INDEX IF NOT EXISTS ix_vachanas_letter ON vachanas(vachana_first_letter, substr(vachana, 1, 40), id);
 CREATE INDEX IF NOT EXISTS ix_vachanas_number ON vachanas(vachanaid);

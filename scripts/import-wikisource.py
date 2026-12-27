@@ -102,7 +102,8 @@ def pieces(poem, whole):
 
 def write(row, folder):
     p = page(row['identifier'])
-    decision = row['decision'].split()[1:]
+    decision, lang = archive.language(row['decision'])
+    decision = decision.split()[1:]
     whole = decision[:1] == ['whole']
     kind = ' '.join(decision[1:] if whole else decision) or UNSORTED
     if kind != UNSORTED and kind not in KINDS: return f'{p["title"]}: "{kind}" is not a kind in data-sources/kinds.json'
@@ -113,7 +114,7 @@ def write(row, folder):
     licence = '3.0' if p['title'].startswith('ಮೈಸೂರು ವಿಶ್ವವಿದ್ಯಾನಿಲಯ ವಿಶ್ವಕೋಶ/') else '4.0'
     data = {'books': [{'book_name': 'ಕನ್ನಡ ವಿಕಿಸೋರ್ಸ್', 'book_volume': volume, 'author': 'ಕನ್ನಡ ವಿಕಿಸೋರ್ಸ್', 'publisher': f'ಕನ್ನಡ ವಿಕಿಸೋರ್ಸ್, CC BY-SA {licence}', 'published_year': ''}],
             'people': [{'name': kind, 'book': volume, 'information': 'ಯಾವ ಬಗೆಯ ಹಾಡು ಎಂದು ಇನ್ನೂ ಗುರುತಿಸಿಲ್ಲ.' if kind == UNSORTED else ''}],
-            'vachanas': [{'book': volume, 'poet': kind, 'number': n, 'url': p['url'], 'text': t} for n, t in enumerate(found, 1)]}
+            'vachanas': [{'book': volume, 'poet': kind, 'number': n, 'url': p['url'], 'text': t, **({'language': lang} if lang else {})} for n, t in enumerate(found, 1)]}
     with open(os.path.join(folder, f'kn.wikisource.{p["pageid"]}.json'), 'w', encoding='utf-8') as f: json.dump(data, f, ensure_ascii=False, indent=1)
     return f'{p["title"]}: {len(found)} songs from {len(p["poems"])} poems'
 
@@ -132,6 +133,7 @@ def check():
     note = 'ಶ್ರೀಮಂತಿಕೆ ಬಂದಾಗ ಬಂಗಾರದ ಬಳೆಯನ್ನು ಕೈಗೆ ತೊಟ್ಟು ಬಡತನದಲ್ಲಿರುವವರ ಅಸಹಾಯಕತೆಯನ್ನು ನಿಂದಿಸಬಾರದು. ಅದು ಬಂದಷ್ಟೇ ವೇಗವಾಗಿ ದೂರಾಗಬಹುದು.'
     assert pieces(f'{tripadi} ||1||\n\n{note}\n\n{tripadi} ||2||', False) == [tripadi, tripadi]
     assert pieces(f'{tripadi}\n\n{tripadi}', True) == [f'{tripadi}\n\n{tripadi}']
+    assert archive.language('import whole ಸುಗ್ಗಿ ಹಾಡು ಭಾಷೆ:ಕೊಡವ') == ('import whole ಸುಗ್ಗಿ ಹಾಡು', 'ಕೊಡವ')
     assert pieces(f'ಮೂಲ ಗೀತೆ[ಮೂಲವನ್ನು ಸಂಪಾದಿಸು]\n{tripadi}', False) == [tripadi]
 
 if __name__ == '__main__':

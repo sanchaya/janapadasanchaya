@@ -59,5 +59,11 @@ test('a song from Kannada Wikisource needs no page and shows its licence', async
   const id = await s.db.value("SELECT id FROM vachanas WHERE vachana LIKE 'ಜೋ ಜೋ%'");
   const page = (await s.ask((await s.ask(`/vachanas/${id}`)).headers.location)).body;
   assert.match(page, new RegExp(`<a [^>]*href="${url}">ಕನ್ನಡ ವಿಕಿಸೋರ್ಸ್, “ಜೋಗುಳ”, [^<]+</a></span>, <a [^>]*href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a>`));
-  assert.doesNotMatch(page, /ಪುಟ (null|undefined)/);
+  assert.doesNotMatch(page, /ಪುಟ (null|undefined)|ಭಾಷೆ:/);
+});
+test('a song in a dialect says which', async () => {
+  const song = { book: '“ಜೋಗುಳ”', number: 2, url: 'https://kn.wikisource.org/wiki/x', poet: 'ಹೊಸಬ', text: 'ಪುತ್ತರಿ ನಮ್ಮೆ\nಪೊಯಿಲೇ ಪೊಯಿಲೇ', language: 'ಕೊಡವ' };
+  assert.deepEqual(await addVachanas(s.db, { vachanas: [song] }), { added: 1, moved: 0, skipped: 0 });
+  const id = await s.db.value("SELECT id FROM vachanas WHERE vachana LIKE 'ಪುತ್ತರಿ%'");
+  assert.match((await s.ask((await s.ask(`/vachanas/${id}`)).headers.location)).body, /ಭಾಷೆ: ಕೊಡವ\./);
 });

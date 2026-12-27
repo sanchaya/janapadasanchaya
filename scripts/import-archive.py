@@ -7,6 +7,7 @@
    (it needs tesseract-ocr, tesseract-ocr-kan and poppler-utils), as the old Digital Library of India scans need.
    A file already in data-sources/songs/ is never written again, so hand corrections in it stay.
    The decision "import" files a book's songs under ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು; "import ಸೋಬಾನೆ" files them under ಸೋಬಾನೆ.
+   A word "ಭಾಷೆ:ಕೊಡವ" in the decision records the language or dialect the book names for its songs.
    "import whole ಲಾವಣಿ" keeps each ballad whole, for books that print its name at the top of its pages.
    Only short-lined blocks that the OCR read with confidence are kept: prose, notes and garbled text are left out."""
 import concurrent.futures, csv, glob, gzip, html.parser, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.parse, urllib.request
@@ -182,7 +183,13 @@ def cited():
         names |= {b['book_volume'] for b in data.get('books', [])}
     return ids, names
 
+def language(decision):
+    """A decision may name the songs' language or dialect, as in "import ಸುಗ್ಗಿ ಹಾಡು ಭಾಷೆ:ಕೊಡವ". Gives the decision without it, and the language."""
+    words = decision.split()
+    return ' '.join(w for w in words if not w.startswith('ಭಾಷೆ:')), next((w[len('ಭಾಷೆ:'):] for w in words if w.startswith('ಭಾಷೆ:')), '')
+
 def write(identifier, decision, folder, ocr):
+    decision, lang = language(decision)
     meta, pages, numbers = book(identifier, ocr)
     if pages is None: return f'{identifier}: the Archive has no OCR for it' + ('' if ocr else '; it waits for a run with Tesseract')
     whole = decision.split()[1:2] == ['whole']
@@ -198,7 +205,7 @@ def write(identifier, decision, folder, ocr):
     data = {
         'books': [{'book_name': title, 'book_volume': volume, 'author': one(meta.get('creator')), 'publisher': one(meta.get('publisher')), 'published_year': one(meta.get('date'))[:4]}],
         'people': [{'name': kind, 'book': volume, 'information': 'ಯಾವ ಬಗೆಯ ಹಾಡು ಎಂದು ಇನ್ನೂ ಗುರುತಿಸಿಲ್ಲ.' if kind == UNSORTED else ''}],
-        'vachanas': [{'book': volume, 'poet': kind, 'number': n, 'page': str(leaf(i)), 'url': f'https://archive.org/details/{identifier}/page/n{i}', 'text': text}
+        'vachanas': [{'book': volume, 'poet': kind, 'number': n, 'page': str(leaf(i)), 'url': f'https://archive.org/details/{identifier}/page/n{i}', 'text': text, **({'language': lang} if lang else {})}
                      for n, (i, text) in enumerate(found, 1)],
     }
     with open(os.path.join(folder, identifier + '.json'), 'w', encoding='utf-8') as f: json.dump(data, f, ensure_ascii=False, indent=1)

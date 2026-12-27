@@ -11,13 +11,6 @@ function ownAddress(url) {
   return q.size ? `${path}?${q}` : path;
 }
 
-/** The name in the bar and the home heading. Where a literature has two spellings, both words are in the page and take turns on screen. */
-export function shownName(c) {
-  const words = c.site.literature.flip?.[c.en ? 1 : 0];
-  if (!words) return c.site.literature.heading ? c.t(...c.site.literature.heading) : c.name;
-  return html`<span class="flip">${words.map((w) => html`<span>${w}</span>`)}</span>${c.name.slice(words[0].length)}`;
-}
-
 /** The tabs at the bottom of a phone show the first three. */
 const NAV = [
   ['/vachanas', 'ವಚನಗಳು', 'Vachanas', 'book'],
@@ -90,7 +83,7 @@ ${data && html`<script type="application/ld+json">${json(data)}</script>`}
 <a class="skip" href="#main">${t('ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗಿ', 'Skip to content')}</a>
 <header class="bar">
   <div class="bar-in">
-    <a class="brand" href="${href('/')}">${logo ? html`<img class="logo" src="${c.iconFile('logo.png')}" alt="" width="${logo[0]}" height="${logo[1]}">` : html`<span class="mark" aria-hidden="true">${literature.mark}</span>`}${wordmark ? html`<img class="wordmark" src="${c.iconFile('wordmark.png')}" alt="${heading}" width="${wordmark[0]}" height="${wordmark[1]}">` : html`<span>${shownName(c)}</span>`}</a>
+    <a class="brand" href="${href('/')}">${logo ? html`<img class="logo" src="${c.iconFile('logo.png')}" alt="" width="${logo[0]}" height="${logo[1]}">` : html`<span class="mark" aria-hidden="true">${literature.mark}</span>`}${wordmark ? html`<img class="wordmark" src="${c.iconFile('wordmark.png')}" alt="${heading}" width="${wordmark[0]}" height="${wordmark[1]}">` : html`<span>${heading}</span>`}</a>
     <nav class="bar-nav" aria-label="${t('ಮುಖ್ಯ', 'Main')}">${NAV.map(item)}<span class="bar-more">${more.filter((m) => m[3]).map(item)}</span></nav>
     <div class="bar-end">
       ${themes('theme')}

@@ -10,10 +10,6 @@ export default {
   name: ['ಜನಪದ ಸಂಚಯ', 'Janapada Sanchaya'],
   /** People write the word both ways, so the bar and the browser tab carry both. The name above stays for citations. */
   heading: ['ಜನಪದ | ಜಾನಪದ ಸಂಚಯ', 'Janapada | Jaanapada Sanchaya'],
-  /** In the bar and the home heading the first word of the name takes turns between the two spellings. */
-  flip: [['ಜನಪದ', 'ಜಾನಪದ'], ['Janapada', 'Jaanapada']],
-  /** The line under the home heading. */
-  tagline: ['ಜನರ ಬಾಯಿಂದ ಬಾಯಿಗೆ ಬಂದ ಕನ್ನಡ ಹಾಡುಗಳನ್ನು ಅವುಗಳ ಆಕರಗಳೊಂದಿಗೆ ಒಂದೆಡೆ ಕೂಡಿಸುವ ಮುಕ್ತ ಯೋಜನೆ.', 'An open project that brings together the Kannada songs handed down by word of mouth, each with its source.'],
   mark: 'ಜ',
   // Sanchaya's brand purple, and a light tint of it for the dark theme.
   accent: ['#5A3795', '#c9b2f0'],

@@ -102,13 +102,13 @@ const licence = (v) => {
   return html`, <a href="https://creativecommons.org/licenses/by-sa/${n}/" rel="license">CC BY-SA ${n}</a>`;
 };
 /** The same for a reader, as a link to the scanned page, saying so while no scholar has gone through the text. */
-export const sourceNote = (c, v) => (v.source_book ? html`<p class="quiet">${c.t('ಆಕರ', 'Source')}: <span lang="kn">${v.source_url ? html`<a href="${v.source_url}">${sourceOf(v, c.site.literature.textWord)}</a>` : sourceOf(v, c.site.literature.textWord)}</span>${licence(v)}.${v.reviewed ? '' : c.t(' ಈ ಪುಟದ ಆಧಾರದಲ್ಲಿ ಸೇರಿಸಿದೆ. ವಿದ್ವಾಂಸರ ಪರಿಶೀಲನೆ ಬಾಕಿ ಇದೆ.', ' Placed here on the evidence of this page. Review by scholars is still to come.')}</p>` : '');
+export const sourceNote = (c, v) => (v.source_book ? html`<p class="quiet">${c.t('ಆಕರ', 'Source')}: <span lang="kn">${v.source_url ? html`<a href="${v.source_url}">${sourceOf(v, c.site.literature.textWord)}</a>` : sourceOf(v, c.site.literature.textWord)}</span>${licence(v)}.${v.language ? c.t(` ಭಾಷೆ: ${v.language}.`, ` Language: ${v.language}.`) : ''}${v.reviewed ? '' : c.t(' ಈ ಪುಟದ ಆಧಾರದಲ್ಲಿ ಸೇರಿಸಿದೆ. ವಿದ್ವಾಂಸರ ಪರಿಶೀಲನೆ ಬಾಕಿ ಇದೆ.', ' Placed here on the evidence of this page. Review by scholars is still to come.')}</p>` : '');
 
 /** One vachana in a list, in full. */
 export const vachanaItem = (c, v, { at = [], length, count, query } = {}) => html`<li class="verse-item"><a class="verse-link" href="${c.href(vachanaPath(v))}${query ? `?${query}` : ''}"><p class="verse-text" lang="kn">${mark(verse(v.vachana), at, length)}</p></a>
   <div class="verse-foot"><span><a href="${c.href(vachanakaaraPath({ id: v.vachanakaara_id, name: v.poet }))}">${v.poet}</a>${v.vachanaid ? html`<span class="quiet"> ${c.t('ವಚನ', 'Vachana')} ${c.n(v.vachanaid)}</span>` : ''}${count > 1 ? html`<span class="quiet"> ${c.t(`${c.n(count)} ಬಾರಿ`, `${count} times`)}</span>` : ''}</span><span class="tool-row"><a class="round" data-cite href="${c.href(`${vachanaPath(v)}/cite`)}" aria-label="${c.t('ಉಲ್ಲೇಖಿಸಿ', 'Cite')}">${icon('quote')}</a>${saveButton(c, v.id)}</span></div></li>`;
 
-export const VACHANAS = 'SELECT v.id, v.vachanaid, v.vachana, v.name, v.meaning, v.vachanakaara_id, v.updated_at, p.name AS poet, p.ankitha_naama, v.reviewed, v.source_page, v.source_url, s.book_name AS source_book, s.book_volume AS source_volume, s.publisher AS source_publisher, s.published_year AS source_year FROM vachanas v LEFT JOIN vachanakaaras p ON p.id = v.vachanakaara_id LEFT JOIN reference_books s ON s.id = v.source_book_id WHERE v.id';
+export const VACHANAS = 'SELECT v.id, v.vachanaid, v.vachana, v.name, v.meaning, v.vachanakaara_id, v.updated_at, p.name AS poet, p.ankitha_naama, v.reviewed, v.source_page, v.source_url, v.language, s.book_name AS source_book, s.book_volume AS source_volume, s.publisher AS source_publisher, s.published_year AS source_year FROM vachanas v LEFT JOIN vachanakaaras p ON p.id = v.vachanakaara_id LEFT JOIN reference_books s ON s.id = v.source_book_id WHERE v.id';
 
 /**
  * Horizontal bars with their numbers: chart and table in one.

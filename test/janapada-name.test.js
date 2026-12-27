@@ -10,8 +10,7 @@ test('the bar and the browser tab carry both spellings, and a page explains them
   const home = (await s.ask('/')).body;
   assert.match(home, /<title>ಜನಪದ \| ಜಾನಪದ ಸಂಚಯ/);
   assert.match(home, /href="\/janapada-jaanapada"/);
-  assert.match(home, /<h1><span class="flip"><span>ಜನಪದ<\/span><span>ಜಾನಪದ<\/span><\/span> ಸಂಚಯ </);
-  assert.match(home, /<p class="lead">ಜನರ ಬಾಯಿಂದ/);
+  assert.match(home, /<h1>ಜನಪದ \| ಜಾನಪದ ಸಂಚಯ </);
   const page = await s.ask('/janapada-jaanapada');
   assert.equal(page.statusCode, 200);
   assert.match(page.body, /<title>ಜನಪದ ಮತ್ತು ಜಾನಪದ \| ಜನಪದ \| ಜಾನಪದ ಸಂಚಯ<\/title>/);

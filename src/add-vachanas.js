@@ -3,7 +3,7 @@ import { firstLetter, now, squish } from './text.js';
 /**
  * Adds vachanas found in printed books, each with its book, number, page and scan. All of the file goes in, or none of it.
  * books and people: rows for reference_books and vachanakaaras that may be missing; `book` in people is a book_volume.
- * vachanas: { book, number, page, url, poet, text }, or { …, move, from } for a vachana the site has under another name or number.
+ * vachanas: { book, number, page, url, poet, text, language? }, or { …, move, from } for a vachana the site has under another name or number.
  * Running it again changes nothing: a number the vachanakaara already has from that book is left alone.
  */
 export async function addVachanas(db, { books = [], people = [], vachanas = [] }) {
@@ -40,7 +40,7 @@ export async function addVachanas(db, { books = [], people = [], vachanas = [] }
       done.moved++;
     } else if (old?.filled) { done.skipped++; continue; } else {
       const vachana = v.text.trim().normalize('NFC');
-      const row = { vachana, vachana_first_letter: firstLetter(vachana), reviewed: 0, ...source };
+      const row = { vachana, vachana_first_letter: firstLetter(vachana), reviewed: 0, ...source, language: v.language?.trim() || null };
       if (old) list.push(db.updating('vachanas', old.id, row));
       else insert('vachanas', { id: next.vachanas++, vachanaid: v.number, vachanakaara_id: poet, ...row });
       done.added++;
