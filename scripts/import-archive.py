@@ -22,6 +22,9 @@ JUNK = re.compile(r'^[\s\d೦-೯.,:;|।॥()\[\]\-–—*"\'‘’“”!?]*$'
 NUMBERING = re.compile(r'^\s*[0-9೦-೯]+\s*[.)]\s*')  # a song's number in the book
 VERSE_NO = re.compile(r'\s*[|।॥]*\s*[0-9೦-೯]+\s*([|।॥]+|$)\s*$', re.M)  # a stanza's or line's number at a line's end
 MARK = re.compile(r'\s*[*†]+')  # footnote marks
+# Words of title pages, prefaces and publisher notes, which never come in a folk song.
+FRONT = re.compile(r'ಪ್ರಕಟನೆ|ಪ್ರಕಟಣೆ|ಗ್ರಂಥಮಾಲೆ|ಬೆಲೆ ?ರೂ|ರೂ\.|ಮುದ್ರಣ|ಮುದ್ರಕ|ವಿಶ್ವ ?ವಿದ್ಯಾ|ಸಂಪಾದಕ|ಪ್ರಕಾಶಕ|ಉಪನ್ಯಾಸ|ಸಂಸ್ಥೆ|ಅಧ್ಯಯನ|ಪರಿವಿಡಿ|ಮುನ್ನುಡಿ|ಪ್ರಸ್ತಾವನೆ|ನಿರ್ದೇಶನಾಲಯ|ನಿರ್ದೇಶಕ|ಸರ್ಕಾರ|ಸರಕಾರ|ಅಕಾಡೆಮಿ|ವಿನ್ಯಾಸ|ಪುಸ್ತಕ|ಕುಲಪತಿ|ಅಧ್ಯಕ್ಷರು|ಕಾರ್ಯದರ್ಶಿ')
+INNER = re.compile(r'(?<!\.)[,.;](?!\.)(?=\s*\S)')  # a comma or stop inside a line, not an ellipsis
 GLOSS = re.compile(r'^\S+(\s\S+)?\s*[-–—]\s*\S', re.M)
 end = lambda m: ' ॥' if m[1] else ''
 MIN_CONF, MAX_AVG_LINE, LINES = 75, 42, (2, 24)
@@ -87,6 +90,7 @@ def songs(pages):
             if GLOSS.search(text) or re.search(r'[೦-೯]{3}', text): continue  # a word list with meanings, an address or a year
             if re.search(r'ಡಾ\.|ಶ್ರೀಮತಿ|ಪ್ರೊ\.', text): continue  # names of the editors and the committee
             if len(re.findall(r'[೦-೯]+', text)) > 2: continue  # an index of words or pages
+            if FRONT.search(text) or sum(len(INNER.findall(l)) for l in text.split('\n')) >= max(2, len(lines) / 2): continue  # front matter; prose cut into lines
             kept.append((i, text))
     return kept, seen
 
@@ -237,6 +241,8 @@ def check():
     p = Hocr(); p.feed(page)
     assert songs(p.pages) == ([(0, 'ಸಣ್ಣಂಗಿ ಸರದಾರ\nಚಿನ್ನದಾ ಚೌಕ')], 2), songs(p.pages)
     assert len(re.findall(r'[೦-೯]+', '೬೨ ಚೆಲುವೆಯು ೬೩, ಸಾಲ ೬೪, ಸೆರಗು')) > 2
+    assert FRONT.search('ಮೈಸೂರು ವಿಶ್ವವಿದ್ಯಾನಿಲಯ ಪ್ರಕಟಣೆ') and not INNER.findall('ಬಂದಾನೊ ..... ತಂಗಿ.')
+    assert len(INNER.findall('ಅವರು ಬಂದರು, ಹೋದರು. ಆಮೇಲೆ')) == 2
     assert GLOSS.search('ಕೆಂದಾವು - ಕೆಂಪು ಬಣ್ಣದ ಹಸು') and not GLOSS.search('ಗಾಳಿ ನಾನಲ್ಲ ಪೀಡೇಯು ನಾನಲ್ಲ')
     assert VERSE_NO.sub(end, 'ಹೋಗಿರುವಾರ ೭೮') == 'ಹೋಗಿರುವಾರ'
     assert MARK.sub('', VERSE_NO.sub(end, 'ಮುಂದೆ ನಿಂತಿರಲು ನುಡಿಸಿದ | ೩॥\nಹೆಗ್ಗಿ* ಬೆಡ್ನಾರಾ*')) == 'ಮುಂದೆ ನಿಂತಿರಲು ನುಡಿಸಿದ ॥\nಹೆಗ್ಗಿ ಬೆಡ್ನಾರಾ'
