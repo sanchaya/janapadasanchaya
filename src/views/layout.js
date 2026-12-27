@@ -27,6 +27,8 @@ export function layout(c, { title, description, tab, active = tab && '/research'
   const { t, href, asset, site } = c;
   const { name } = c;
   const { literature } = site;
+  // Where a literature goes by two spellings, the bar and the browser tab carry both.
+  const heading = literature.heading ? t(...literature.heading) : name;
   // In the bar. On phones, where the bar is full, at the top of the menu.
   const themes = (group) => html`<fieldset class="segmented themes" data-theme-choice hidden><legend class="sr">${t('ಬಣ್ಣ', 'Appearance')}</legend>${[['light', 'sun', 'ಬೆಳಕು', 'Light'], ['auto', 'half', 'ಸಾಧನದಂತೆ', 'Automatic'], ['dark', 'moon', 'ಕತ್ತಲು', 'Dark']].map(([v, mark, kn, en]) => html`<label title="${t(kn, en)}"><input type="radio" name="${group}" value="${v}" aria-label="${t(kn, en)}"><span>${icon(mark)}</span></label>`)}</fieldset>`;
   const canonicalPath = canonical ?? c.path;
@@ -41,11 +43,11 @@ export function layout(c, { title, description, tab, active = tab && '/research'
     ['/ngram', 'ಪದ ಬಳಕೆ (N-gram)', 'Word usage (N-gram)'],
     ['/reference_books', 'ಆಧಾರ ಗ್ರಂಥಗಳು', 'Sources'], ['/word_lists', 'ಹುಡುಕಿದ ಪದಗಳು', 'Searched words'],
     literature.weeklyWords && ['/word-of-the-week', 'ವಾರದ ಪದ', 'Word of the week'], ['/take-part', 'ಭಾಗವಹಿಸಿ', 'Take part'],
-    ['/help', 'ಸಹಾಯ', 'Help'], ['/about_us', 'ನಮ್ಮ ಬಗ್ಗೆ', 'About'],
+    ...(literature.pages ?? []).map((p) => [p.path, ...p.title]), ['/help', 'ಸಹಾಯ', 'Help'], ['/about_us', 'ನಮ್ಮ ಬಗ್ಗೆ', 'About'],
     literature.razorpayButton && ['/support', 'ದೇಣಿಗೆ ನೀಡಿ', 'Donate'],
   ].filter(Boolean);
   const item = ([p, kn, en]) => html`<a href="${href(p)}"${active === p || (c.path === p && !(active && NAV.some(([x]) => x === p))) ? html` aria-current="page"` : ''}>${t(kn, en)}</a>`;
-  const full = title ? `${title} | ${name}` : seo ? t(...seo.title) : name;
+  const full = title ? `${title} | ${heading}` : seo ? t(...seo.title) : heading;
   const about = description ?? (seo ? t(...seo.description) : t('ಕನ್ನಡ ಸಾಹಿತ್ಯದ ಹುಡುಕಾಟ, ಓದು ಮತ್ತು ಭಾಷಾ ಸಂಶೋಧನೆಗೆ ಮುಕ್ತ ವೇದಿಕೆ.', 'A free, open platform to search, read and study Kannada literature.'));
   const picture = share ?? (title && !noindex ? { t: title, s: about } : null);
   const image = site.config.siteUrl + (picture ? shareAddress(picture, site.config.secret) : c.iconFile(logo ? 'share.png' : '512.png'));
@@ -81,7 +83,7 @@ ${data && html`<script type="application/ld+json">${json(data)}</script>`}
 <a class="skip" href="#main">${t('ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗಿ', 'Skip to content')}</a>
 <header class="bar">
   <div class="bar-in">
-    <a class="brand" href="${href('/')}">${logo ? html`<img class="logo" src="${c.iconFile('logo.png')}" alt="" width="${logo[0]}" height="${logo[1]}">` : html`<span class="mark" aria-hidden="true">${literature.mark}</span>`}${wordmark ? html`<img class="wordmark" src="${c.iconFile('wordmark.png')}" alt="${name}" width="${wordmark[0]}" height="${wordmark[1]}">` : html`<span>${name}</span>`}</a>
+    <a class="brand" href="${href('/')}">${logo ? html`<img class="logo" src="${c.iconFile('logo.png')}" alt="" width="${logo[0]}" height="${logo[1]}">` : html`<span class="mark" aria-hidden="true">${literature.mark}</span>`}${wordmark ? html`<img class="wordmark" src="${c.iconFile('wordmark.png')}" alt="${heading}" width="${wordmark[0]}" height="${wordmark[1]}">` : html`<span>${heading}</span>`}</a>
     <nav class="bar-nav" aria-label="${t('ಮುಖ್ಯ', 'Main')}">${NAV.map(item)}<span class="bar-more">${more.filter((m) => m[3]).map(item)}</span></nav>
     <div class="bar-end">
       ${themes('theme')}
