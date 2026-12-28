@@ -14,5 +14,5 @@ jobs:
       - run: |
           git config user.name Omshivaprakash
           git config user.email omshivaprakash@gmail.com
-          git add -A dump
-          git commit -m "Page dump" && git push || true
+          git add -A data-sources/songs
+          git commit -m "Wikisource songs" && git push || true
