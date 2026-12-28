@@ -17,3 +17,9 @@ test('the bar and the browser tab carry both spellings, and a page explains them
   assert.match(page.body, /<title>ಜನಪದ ಮತ್ತು ಜಾನಪದ \| ಜನಪದ \| ಜಾನಪದ ಸಂಚಯ<\/title>/);
   assert.match((await s.ask('/en/janapada-jaanapada')).body, /<h1>Janapada and jaanapada/);
 });
+
+test('the search form offers all kinds of song, not everyone', async () => {
+  const body = (await s.ask('/songs')).body;
+  assert.match(body, /<option value="">ಎಲ್ಲ ಹಾಡಿನ ಬಗೆಗಳು<\/option>/);
+  assert.doesNotMatch(body, />ಎಲ್ಲರೂ</);
+});

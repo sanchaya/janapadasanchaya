@@ -99,6 +99,29 @@ def songs(pages):
             kept.append((i, text))
     return kept, seen
 
+WORDS = re.compile(r'(ತ್ತದೆ|ತ್ತವೆ|ತ್ತಾರೆ|ತ್ತಾನೆ|ತ್ತಾಳೆ|ತ್ತೇವೆ|ತ್ತಿದೆ|ತ್ತಿವೆ|ವುದು|ವುದನ್ನು|ವುದಕ್ಕೆ|ವುದೇ|ಲಾಗಿದೆ|ಬಹುದು|ಗಿವೆ|ಸಿವೆ|ದ್ದಾರೆ|ದ್ದಾನೆ|ದ್ದಾಳೆ|ಗಿದೆ|ಗಳನ್ನು|ಅಲ್ಲದೆ|ಹಾಗೂ|ಎಂದರೆ|ಆದರೆ|ಮತ್ತು)[.,!?]?$')
+STANZA = re.compile(r'[|।॥]')
+
+def unprose(text, title=''):
+    """A study book's block with the scholar's sentences and the running heads taken out, keeping the song lines.
+       None when nothing of a song is left. Only for study books: in a song book these rules cut real lines."""
+    def prose(l):
+        if STANZA.search(l): return False
+        n = sum(bool(WORDS.search(w)) for w in l.split())
+        return len(l) >= 52 or len(l) >= 40 and n > 0 or n >= 2
+    head = re.compile(rf'^([೦-೯0-9]+\s+)?{re.escape(title)}(\s+[೦-೯0-9]+)?$') if title else None
+    lines, out, prev, ended = text.split('\n'), [], False, True
+    for l in lines:
+        # A short line straight after a prose line, with no sentence end between them, is that sentence's tail.
+        p = prose(l) or prev and not STANZA.search(l) and len(l) < 40 and not ended
+        if not (p or head and head.match(l.strip())): out.append(l)
+        prev, ended = p, l.rstrip(' "”’').endswith(('.', '!', '?'))
+    if len(out) < len(lines):  # a scholar's paragraph was here: its shorter lines go too
+        out = [l for l in out if STANZA.search(l) or not (len(l) >= 40 or any(WORDS.search(w) for w in l.split()) or l.rstrip(' "”’').endswith(('.', '?')) and len(l) >= 20)]
+    t = '\n'.join(out).strip()
+    if len(out) < 2 or len(KN.findall(t)) < 12 or all(re.match(r'[೦-೯0-9]+\.?\s', l) for l in out): return None  # a scrap, or a list of contents
+    return t
+
 def verse(lines):
     """The cleaned text of a paragraph if it reads as lines of a ballad, else None. Laxer than songs(): a ballad's stanza may be one line."""
     text = '\n'.join(' '.join(w for w, _ in l) for l in lines)
@@ -188,16 +211,17 @@ def language(decision):
     words = decision.split()
     return ' '.join(w for w in words if not w.startswith('ಭಾಷೆ:')), next((w[len('ಭಾಷೆ:'):] for w in words if w.startswith('ಭಾಷೆ:')), '')
 
-def write(identifier, decision, folder, ocr):
+def write(identifier, decision, folder, ocr, study=False):
     decision, lang = language(decision)
     meta, pages, numbers = book(identifier, ocr)
     if pages is None: return f'{identifier}: the Archive has no OCR for it' + ('' if ocr else '; it waits for a run with Tesseract')
     whole = decision.split()[1:2] == ['whole']
     if whole: decision = decision.replace(' whole', '', 1)
     found, seen = (ballads(pages, one(meta.get('title')) or identifier), len(pages)) if whole else songs(pages)
+    title = one(meta.get('title')) or identifier
+    if study and not whole: found = [(i, t) for i, text in found if (t := unprose(text, title))]
     if not found: return f'{identifier}: none of {seen} blocks read as a song'
     ids, names = cited()
-    title = one(meta.get('title')) or identifier
     volume = title if title not in names else f'{title} ({identifier})'
     kind = decision[len('import'):].strip() or UNSORTED
     if kind != UNSORTED and kind not in KINDS: return f'{identifier}: "{kind}" is not a kind in data-sources/kinds.json'
@@ -212,6 +236,15 @@ def write(identifier, decision, folder, ocr):
     return f'{identifier}: {len(found)} songs from {seen} blocks'
 
 def main(args):
+    if args[0] == '--unprose':  # take the prose out of song files already written
+        for f in args[1:]:
+            d = json.load(open(f, encoding='utf-8'))
+            before = len(d['vachanas'])
+            for v in d['vachanas']: v['text'] = unprose(v['text'], d['books'][0]['book_name'])
+            d['vachanas'] = [v for v in d['vachanas'] if v['text']]
+            with open(f, 'w', encoding='utf-8') as out: json.dump(d, out, ensure_ascii=False, indent=1)
+            print(f'{f}: {before - len(d["vachanas"])} of {before} blocks were prose')
+        return
     survey = args[0] == '--survey'
     if survey: args = args[1:]
     global OCR_LEFT
@@ -239,7 +272,7 @@ def main(args):
         if not decision.startswith('import') or r['mediatype'] != 'texts': continue
         if r['identifier'] in ids or os.path.exists(os.path.join(args[1], r['identifier'] + '.json')): continue
         try:
-            result = write(r['identifier'], decision, args[1], OCR_LEFT > 0)
+            result = write(r['identifier'], decision, args[1], OCR_LEFT > 0, r['kind'] in ('study', 'thesis'))
             print(result, flush=True)
         except OSError as e: print(f'{r["identifier"]}: skipped this time, {e}')  # the next run tries again
 
@@ -268,6 +301,10 @@ def check():
     for page in book[1:]: page += [w('ಅವರು ಮುಂದಕೆ ಹೋದರು/ನಾವು ಹಿಂದಕೆ ಬಂದೆವು')] * 10
     got = ballads(book, 'ಕೆರೆ ಹೂನ್ನಮ್ಮ ಮತ್ತು ಇತರ ಲಾವಣಿಗಳು')
     assert [i for i, _ in got] == [1, 4] and got[0][1].count('\n\n') == 33 and 'ಮುನ್ನುಡಿ' not in got[0][1] and 'ಹೀಗೆ ಮುಗಿಯಿತು ಕತೆಯು' in got[1][1], got
+    song = 'ಕೋಲು ಕೋಲೆನ್ನ ಕೋಲೆ ರನ್ನದ ಕೋಲೆ\nಬಾರಮ್ಮ ತಂಗಿ ಬಾಗಿಲ ತೆರೆಯೆ'
+    essay = 'ಈ ಹಾಡಿನಲ್ಲಿ ತವರಿನ ನೆನಪನ್ನು ಹೆಣ್ಣುಮಗಳು ಹೇಳಿಕೊಳ್ಳುತ್ತಾಳೆ ಎಂಬುದನ್ನು ನಾವು ಕಾಣಬಹುದು. ಇಂತಹ ಹಾಡುಗಳು\nಹಳ್ಳಿಗಳಲ್ಲಿ ಹೆಚ್ಚಾಗಿ ಕಂಡುಬರುತ್ತವೆ.'
+    assert unprose(f'{essay}\n{song}', 'ಜಾನಪದ') == song and unprose(f'ಜಾನಪದ ೪೨\n{song}', 'ಜಾನಪದ') == song
+    assert unprose(essay) is None and unprose('೧. ಜೋಗುಳದ ಹಾಡುಗಳು\n೨. ಬೀಸುವ ಕಲ್ಲಿನ ಪದಗಳು') is None and unprose(song) == song
     assert BAD.search('ಾಕ') and BAD.search('ಕಾೆ') and not BAD.search('ಕಾಕೆ ಹಿಂಡು')
 
 if __name__ == '__main__':

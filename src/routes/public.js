@@ -16,7 +16,7 @@ const PUBLIC = new URL('../../public/', import.meta.url).pathname;
 const PER_PAGE = 10; // whole vachanas are long; app.js brings more as the reader scrolls
 const matchSelect = (c, type) => select('search_type', c.t('ಹೊಂದಿಕೆ', 'Match'), MODES.map(([v, kn, en]) => [v, c.t(kn, en)]), type);
 // Several vachanakaras can be chosen. The chosen ones stand below the form as tags, and the menu adds one more.
-const poetSelect = (c, chosen = []) => html`<label class="field" data-many><span>${c.t('ವಚನಕಾರ', 'Vachanakara')}</span><select name="vachanakaara">${poetOptions(c, chosen.length ? c.t('ಇನ್ನೊಬ್ಬರನ್ನು ಸೇರಿಸಿ', 'Add another') : c.t('ಎಲ್ಲರೂ', 'Everyone')).map(([v, name]) => html`<option value="${v}">${name}</option>`)}</select></label>`;
+const poetSelect = (c, chosen = []) => html`<label class="field" data-many><span>${c.t('ವಚನಕಾರ', 'Vachanakara')}</span><select name="vachanakaara">${poetOptions(c, chosen.length ? c.t('ಇನ್ನೊಂದು ಸೇರಿಸಿ', 'Add another') : c.t('ಎಲ್ಲ ವಚನಕಾರರು', 'All vachanakaras')).map(([v, name]) => html`<option value="${v}">${name}</option>`)}</select></label>`;
 const poetTags = (c, chosen = []) => html`<div class="tags">${chosen.map((id) => html`<span class="tag"><input type="hidden" name="vachanakaara" value="${id}"><span lang="kn">${c.site.corpus.poets.get(id).name.trim()}</span><a href="${c.with({ vachanakaara: chosen.filter((x) => x !== id).join(), page: null })}" aria-label="${c.t(`${c.u(c.site.corpus.poets.get(id).name.trim())} ತೆಗೆ`, `Remove ${c.u(c.site.corpus.poets.get(id).name.trim())}`)}">${icon('close')}</a></span>`)}</div>`;
 
 /** The vachana of the day: chosen once, the same for everyone, new at midnight in India. */
@@ -184,7 +184,7 @@ export default async function publicRoutes(app, site) {
       const sum = (key) => poets.reduce((n, p) => n + p[key], 0);
       result = html`<div class="concord"><aside class="concord-index">
         <div class="scroll" tabindex="0" role="region" aria-label="${c.t('ವಚನಕಾರರು', 'Vachanakaras')}"><table class="poets${wide ? ' poets-wide' : ''}"><thead><tr><th scope="col">${c.t('ವಚನಕಾರರು', 'Vachanakaras')}</th><th scope="col">${c.t('ವಚನಗಳು', 'Vachanas')}</th><th scope="col">${c.t('ಬಳಕೆ', 'Uses')}</th>${wide ? html`<th scope="col" title="${c.t('ಪದದ ಭಾಗವಾಗಿ ಬರುವ ವಚನಗಳೂ ಸೇರಿ', 'Vachanas, counting longer words that contain it')}">${c.t('ಯಾವುದೇ ಭಾಗ', 'Any part')}</th>` : ''}</tr></thead>
-        <tbody>${row(null, c.t('ಎಲ್ಲರೂ', 'Everyone'), sum('docs'), sum('count'))}${poets.sort((x, y) => (poet.length > 1 ? on(y.id) - on(x.id) : 0) || y.docs - x.docs || y.count - x.count).map((p) => row(p.id, p.name, p.docs, p.count))}</tbody></table></div>
+        <tbody>${row(null, c.t('ಎಲ್ಲ ವಚನಕಾರರು', 'All vachanakaras'), sum('docs'), sum('count'))}${poets.sort((x, y) => (poet.length > 1 ? on(y.id) - on(x.id) : 0) || y.docs - x.docs || y.count - x.count).map((p) => row(p.id, p.name, p.docs, p.count))}</tbody></table></div>
         <section><h2>${c.t('ವಚನದ ಮೊದಲ ಅಕ್ಷರ', 'Vachana begins with')}</h2>${letters(c, letter, (l) => c.with({ start_letter: l === letter ? null : l, page: null }), byLetter)}</section></aside>
         <div>${letter ? html`<h2>${c.t(`"${c.u(letter)}" ಅಕ್ಷರದಿಂದ ಆರಂಭವಾಗುವ ವಚನಗಳು`, `Vachanas beginning with ${c.u(letter)}`)}</h2>` : ''}<ul class="verses">${rows.map((v) => vachanaItem(c, v, { at: by.get(v.id).at, length: found.length, count: by.get(v.id).count, query: link }))}</ul>${pager(c, page, hits.length, PER_PAGE)}</div></div>`;
     }

@@ -33,23 +33,29 @@ def api(**args):
         time.sleep(10 * (attempt + 1))
 
 class Poems(html.parser.HTMLParser):
-    """The text of each <div class="poem"> on a rendered page, with its line breaks."""
+    """The text of each <div class="poem"> on a rendered page, with its line breaks. A page that sets its song as plain
+       paragraphs, with <br> at each line, has no poem block: its paragraphs are kept in .text for that."""
     def __init__(self):
-        super().__init__(); self.poems, self.depth, self.buf = [], 0, []
+        super().__init__(); self.poems, self.depth, self.buf, self.par, self.text = [], 0, [], 0, []
     def handle_starttag(self, tag, attrs):
         if self.depth:
             if tag == 'div': self.depth += 1
             if tag == 'br': self.buf.append('\n')
         elif tag == 'div' and 'poem' in (dict(attrs).get('class') or '').split():
             self.depth, self.buf = 1, []
+        elif tag == 'p': self.par = 1
+        elif tag == 'br' and self.par: self.text.append('\n')
     def handle_endtag(self, tag):
-        if not self.depth: return
+        if not self.depth:
+            if tag == 'p' and self.par: self.par = 0; self.text.append('\n\n')
+            return
         if tag == 'p': self.buf.append('\n\n')
         if tag == 'div':
             self.depth -= 1
             if not self.depth: self.poems.append(''.join(self.buf))
     def handle_data(self, data):
         if self.depth: self.buf.append(data.replace('\n', ''))  # the page's own newlines sit beside each <br>
+        elif self.par: self.text.append(data.replace('\n', ''))
 
 def page(title):
     res = api(action='parse', page=title, prop='text|templates|categories', redirects=1)['parse']
@@ -57,7 +63,7 @@ def page(title):
     clean = lambda t: '\n'.join(l.strip() for l in t.replace('\xa0', ' ').split('\n')).strip()
     return {'title': res['title'], 'url': f'https://{HOST}/wiki/' + urllib.parse.quote(res['title'].replace(' ', '_')),
             'templates': [t['title'] for t in res['templates']], 'categories': [c['category'] for c in res['categories']],
-            'pageid': res['pageid'], 'poems': [c for c in map(clean, p.poems) if c]}
+            'pageid': res['pageid'], 'poems': [c for c in map(clean, p.poems or [''.join(p.text)]) if c]}
 
 def survey(out):
     found = {}
@@ -82,7 +88,10 @@ def prose(par):
 
 def pieces(poem, whole):
     """The songs in one poem block: its prose paragraphs, headings and edit links left out."""
-    lines = [l for l in poem.split('\n') if not re.search(r'ಸಂಪಾದಿಸು\]|</', l)]
+    # A long line inside a poem is a prose paragraph that the page forgot to close the poem before.
+    lines = [l for l in re.sub(r'(?m)^<\w+>$', '', poem).split('\n') if not re.search(r'ಸಂಪಾದಿಸು\]|</|^ಸೂಚನೆ:', l) and not (len(l) > 90 and prose(l))]
+    # A song that ends a sentence with "." and then runs into one more bare line has the next paragraph's first line in it.
+    if len(lines) > 2 and lines[-2].endswith('.') and not re.search(r'[.,!?|।॥„]$', lines[-1]): lines = lines[:-1]
     pars = [p for p in re.split(r'\n\s*\n', '\n'.join(lines)) if p.strip() and not prose(p)]
     if whole: return ['\n\n'.join(pars)]
     lines = '\n'.join(pars).split('\n')
@@ -107,7 +116,8 @@ def write(row, folder):
     whole = decision[:1] == ['whole']
     kind = ' '.join(decision[1:] if whole else decision) or UNSORTED
     if kind != UNSORTED and kind not in KINDS: return f'{p["title"]}: "{kind}" is not a kind in data-sources/kinds.json'
-    found = [s for poem in p['poems'] for s in pieces(poem, whole)]
+    # A page set as plain paragraphs may open with its own title, as in "title - ಜನಪದ ಗೀತೆ".
+    found = [s for poem in p['poems'] for s in pieces(poem.split('\n', 1)[-1] if poem.startswith(p['title']) else poem, whole)]
     if not found: return f'{p["title"]}: no songs in {len(p["poems"])} poems'
     volume = f'“{p["title"]}”'  # quoted, so it never matches a printed book's volume
     # The University of Mysore gave its encyclopaedia under CC BY-SA 3.0; the rest of Wikisource is CC BY-SA 4.0.
@@ -135,6 +145,11 @@ def check():
     assert pieces(f'{tripadi}\n\n{tripadi}', True) == [f'{tripadi}\n\n{tripadi}']
     assert archive.language('import whole ಸುಗ್ಗಿ ಹಾಡು ಭಾಷೆ:ಕೊಡವ') == ('import whole ಸುಗ್ಗಿ ಹಾಡು', 'ಕೊಡವ')
     assert pieces(f'ಮೂಲ ಗೀತೆ[ಮೂಲವನ್ನು ಸಂಪಾದಿಸು]\n{tripadi}', False) == [tripadi]
+    p = Poems(); p.feed('<div class="mw-parser-output"><p>ಒಂದು<br>\nಎರಡು<br></p><ol><li>ಪಟ್ಟಿ</li></ol><p>ಮೂರು</p></div>')
+    assert (p.poems, ''.join(p.text)) == ([], 'ಒಂದು\nಎರಡು\n\n\nಮೂರು\n\n'), (p.poems, p.text)
+    essay = 'ಇದು ಕುಂತಿಪೂಜೆಯ ನಾಂದಿಹಾಡು. ಕೊಂತಿಪದಗಳಲ್ಲಿ ಕೊಂತಿಯನ್ನು ಪ್ರಧಾನವಾಗಿಟ್ಟುಕೊಂಡು ಪಾಂಡವರಿಗೆ ಸಂಬಂಧಿಸಿದಂತೆ ಹುಟ್ಟಿರುವ ಗೀತೆಗಳೇ ಹೆಚ್ಚಾಗಿವೆ. ಕೊಂತಿಪದಗಳು ಸಹೃದಯರ ಮನಸ್ಸನ್ನು ಸೂರೆಗೊಳ್ಳುತ್ತವೆ.'
+    assert pieces(f'{tripadi}\n{essay}\n<poem>\n{tripadi}', False) == [tripadi, tripadi]
+    assert pieces('ಬಾಳೆಯ ತೋಟದಲಿ ಬಾಲನಾಡುತ ಬಂದ\nಶ್ರೀ ದ್ರೌಪದೀ ದೇವಿ ಬೆಳಗದಳಾರತಿಯ.\nಮನೆಯಲ್ಲಿ ಪ್ರಾರಂಭವಾಗುವ ಕೊಂತಿಪೂಜೆ ಬಾಳಿಗೆ', True) == ['ಬಾಳೆಯ ತೋಟದಲಿ ಬಾಲನಾಡುತ ಬಂದ\nಶ್ರೀ ದ್ರೌಪದೀ ದೇವಿ ಬೆಳಗದಳಾರತಿಯ.']
 
 if __name__ == '__main__':
     check()
