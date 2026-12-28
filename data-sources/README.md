@@ -16,6 +16,8 @@
 ## Kinds of song
 `kinds.json` lists the kinds of folk song, in groups, each with its Kannada and English name, a short description and the sources it rests on. `left_out` says what was not added and why. The Docker image loads it at each start; `npm run add-kinds -- DATABASE` does the same by hand. A kind that is already there keeps what it has and only gets the fields it lacks. The group goes in `time_period` and the English name in `ankitha_naama`, so a song file's `poet` must be a kind's Kannada name exactly as written in `kinds.json`.
 
+Songs of a book with no kind wait under ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು. `python3 -I scripts/sort-kinds.py data-sources/songs` gives a kind to those whose words name one (a refrain such as ಜೋ ಜೋ or ಕೋಲು ಕೋಲೆ, or a subject such as ಮಳೆರಾಯ or ತವರು) and leaves the rest waiting; the weekly harvest runs it. To sort a song by hand, change its `poet` in its file. At the next start `scripts/move-kinds.js` moves the song on the site to that kind, keeping its address, as long as its number and words still match.
+
 ## Marking a book for import
 - `import`: its songs go under ಬಗೆ ಗುರುತಿಸಬೇಕಿರುವ ಹಾಡು until someone sorts them.
 - `import ಸೋಬಾನೆ` (or another kind): its songs go under that kind, which must be written as in `kinds.json`.
