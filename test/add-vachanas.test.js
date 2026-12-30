@@ -67,3 +67,10 @@ test('a song in a dialect says which', async () => {
   const id = await s.db.value("SELECT id FROM vachanas WHERE vachana LIKE 'ಪುತ್ತರಿ%'");
   assert.match((await s.ask((await s.ask(`/vachanas/${id}`)).headers.location)).body, /ಭಾಷೆ: ಕೊಡವ\./);
 });
+test('a song quoted in a journal article shows its page and the article\'s licence', async () => {
+  const books = [{ book_name: 'AKSHARASURYA JOURNAL', book_volume: 'ಜಾನಪದ ಗೀತೆಗಳ ವೈವಿಧ್ಯತೆ', author: 'ಸೋಮಶೇಖರಪ್ಪ ಹೆಚ್.', publisher: 'AKSHARASURYA JOURNAL, CC BY 4.0', published_year: '2025' }];
+  const song = { book: 'ಜಾನಪದ ಗೀತೆಗಳ ವೈವಿಧ್ಯತೆ', number: 1, page: 214, url: 'https://zenodo.org/records/17255141', poet: 'ಹೊಸಬ', text: 'ಏಳುತ್ತಾಲೇ ಎದ್ದು\nಯಾರ್ಯಾರ ನೆನೆಯಾಲೆ' };
+  assert.deepEqual(await addVachanas(s.db, { books, vachanas: [song] }), { added: 1, moved: 0, skipped: 0 });
+  const id = await s.db.value("SELECT id FROM vachanas WHERE vachana LIKE 'ಏಳುತ್ತಾಲೇ%'");
+  assert.match((await s.ask((await s.ask(`/vachanas/${id}`)).headers.location)).body, /ಪುಟ ೨೧೪<\/a><\/span>, <a [^>]*href="https:\/\/creativecommons.org\/licenses\/by\/4.0\/" rel="license">CC BY 4.0<\/a>/);
+});
